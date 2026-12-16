@@ -1,0 +1,52 @@
+{% comment %}
+  Simple EPK plug page — links out to the actual EPK PDF rather than
+  rebuilding its content on-site. Upload the PDF via Shopify admin →
+  Content → Files, then paste its URL into this section's "EPK file
+  URL" setting.
+{% endcomment %}
+<div class="cry-container" style="padding-block:64px;max-width:760px;">
+  <div class="mtitle">PRESS <span class="jp-gloss">プレスキット</span></div>
+
+  {% if section.settings.cover_image %}
+    <div class="shot" style="aspect-ratio:16/9;margin:20px 0 28px;">
+      {{ section.settings.cover_image | image_url: width: 1600 | image_tag: loading: 'eager' }}
+    </div>
+  {% endif %}
+
+  <h1 style="font-family:var(--disp);font-size:clamp(28px,6vw,40px);color:var(--ink);text-shadow:2px 2px 0 #000;margin-bottom:16px;">
+    {{ section.settings.heading | default: 'KALA — PRESS KIT' }}
+  </h1>
+
+  {% if section.settings.body != blank %}
+    <div style="font-family:var(--ui);color:var(--ink-dim);line-height:1.7;margin-bottom:28px;">
+      {{ section.settings.body }}
+    </div>
+  {% endif %}
+
+  {% if section.settings.epk_file_url != blank %}
+    <a href="{{ section.settings.epk_file_url }}" class="btn solid" target="_blank" rel="noopener" style="margin-bottom:28px;">
+      DOWNLOAD EPK (PDF)
+    </a>
+  {% endif %}
+
+  {% if section.settings.contact_email != blank %}
+    <div class="row" style="border-bottom:none;">
+      <span class="k">CONTACT</span>
+      <span class="v"><a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a></span>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "EPK",
+  "settings": [
+    { "type": "image_picker", "id": "cover_image", "label": "Cover image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "KALA — PRESS KIT" },
+    { "type": "richtext", "id": "body", "label": "Short pitch / bio blurb" },
+    { "type": "url", "id": "epk_file_url", "label": "EPK file URL", "info": "Upload the EPK PDF via Content → Files in admin, then paste its URL here." },
+    { "type": "text", "id": "contact_email", "label": "Booking / press contact email" }
+  ],
+  "presets": [{ "name": "EPK" }]
+}
+{% endschema %}

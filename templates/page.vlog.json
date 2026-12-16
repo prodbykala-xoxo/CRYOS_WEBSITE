@@ -1,7 +1,0 @@
-{
-  "sections": {
-    "vlog": { "type": "vlog-embed" },
-    "transmissions": { "type": "transmissions-list" }
-  },
-  "order": ["vlog", "transmissions"]
-}

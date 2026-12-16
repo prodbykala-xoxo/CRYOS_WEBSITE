@@ -1,6 +1,5 @@
 {
   "sections": {
-    "ticker": { "type": "ticker" },
     "hero": {
       "type": "hero-next-event",
       "blocks": {
@@ -21,38 +20,10 @@
       },
       "block_order": ["next_event"]
     },
-    "live": {
-      "type": "live-teaser",
-      "settings": { "live_page_url": "/pages/live" }
-    },
     "shop": {
       "type": "shop-teaser",
-      "settings": { "products_to_show": 4 }
-    },
-    "media": {
-      "type": "media-teaser",
-      "settings": {
-        "media_page_url": "/pages/vlog",
-        "transmission_id": "001",
-        "subtitle": "LIGHT FADE // DESERT SESSION"
-      }
-    },
-    "music": {
-      "type": "music-teaser",
-      "settings": {
-        "music_page_url": "/pages/music",
-        "release_title": "LIGHT FADE",
-        "release_type": "Single"
-      }
-    },
-    "system": {
-      "type": "system-teaser",
-      "settings": {
-        "system_page_url": "/pages/system",
-        "fragment_id": "01",
-        "fragment_text": "CRY OS has been running longer than anyone has been watching."
-      }
+      "settings": { "products_to_show": 8 }
     }
   },
-  "order": ["ticker", "hero", "live", "shop", "media", "music", "system"]
+  "order": ["hero", "shop"]
 }

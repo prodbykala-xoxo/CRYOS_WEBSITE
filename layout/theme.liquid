@@ -41,23 +41,6 @@
   {% section 'footer' %}
   {% section 'cart-drawer' %}
 
-  <div class="cry-mobile-bar">
-    <div class="cry-mobile-bar__row">
-      <a href="{{ pages.live.url | default: '/pages/live' }}">Tickets</a>
-      <a href="{{ routes.all_products_collection_url }}">Shop</a>
-      <a href="#" data-cart-open>Cart ({{ cart.item_count }})</a>
-    </div>
-  </div>
-
-  <div class="cry-bar cry-bar--bottom">
-    <div class="cry-bar__left">
-      <span>{{ shop.name | upcase }} / CRY OS</span>
-    </div>
-    <div class="cry-bar__right">
-      <span>P.01</span>
-    </div>
-  </div>
-
   {{ 'cry-os.js' | asset_url | script_tag }}
 </body>
 </html>
