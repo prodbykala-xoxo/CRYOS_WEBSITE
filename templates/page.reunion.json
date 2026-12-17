@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "landing": { "type": "event-landing" }
+  },
+  "order": ["landing"]
+}

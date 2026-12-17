@@ -1,0 +1,53 @@
+{% comment %}
+  Dedicated landing page for a single event — pick which "event"
+  metaobject entry to feature via this section's settings in the
+  Customizer. Pulls from the same shared event data as the homepage
+  hero, so there's still only one place to enter/update a show.
+{% endcomment %}
+{% assign event = section.settings.event %}
+<div class="cry-container" style="padding-block:48px;max-width:640px;">
+  {% if event %}
+    {% if event.poster_image.value %}
+      <div class="shot" style="aspect-ratio:3/4;margin-bottom:24px;">
+        {{ event.poster_image.value | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high' }}
+      </div>
+    {% endif %}
+
+    <div class="mbox">
+      <div class="mtitle">
+        NEXT EVENT <span class="jp-gloss">次のイベント</span>
+      </div>
+      <h1 style="font-family:var(--disp);font-size:clamp(28px,6vw,40px);color:var(--ink);text-shadow:2px 2px 0 #000;margin-bottom:4px;">{{ event.tour_name.value }}</h1>
+      <div class="row">
+        <span class="k">DATE</span><span class="v">{{ event.event_date.value | date: '%m.%d.%Y' }}</span>
+      </div>
+      <div class="row">
+        <span class="k">LOCATION</span><span class="v">{{ event.city.value }} / {{ event.country.value }}</span>
+      </div>
+      <div class="row">
+        <span class="k">VENUE</span><span class="v">{{ event.venue.value }}</span>
+      </div>
+      {% if event.support.value != blank %}
+        <div class="row">
+          <span class="k">SUPPORT</span><span class="v">{{ event.support.value }}</span>
+        </div>
+      {% endif %}
+      <div class="row" style="border-bottom:none;padding-top:12px;">
+        <span class="status {{ event.status.value | default: 'ok' }}">{{ event.status_label.value | default: 'TICKETS AVAILABLE' }}</span>
+      </div>
+      <a href="{{ event.ticket_url.value | default: '#' }}" class="btn solid" style="width:100%;margin-top:16px;">GET TICKETS</a>
+    </div>
+  {% else %}
+    <p class="status pending">No event selected yet — pick one in this section's settings in the theme editor.</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Event Landing",
+  "settings": [
+    { "type": "metaobject", "id": "event", "metaobject_type": "event", "label": "Event to feature" }
+  ],
+  "presets": [{ "name": "Event Landing" }]
+}
+{% endschema %}

@@ -59,6 +59,11 @@
 
     {% if auto_event %}
       <div class="mbox event-panel" data-boot-line style="opacity:0;">
+        {% if auto_event.poster_image.value %}
+          <div class="shot" style="aspect-ratio:3/4;margin-bottom:16px;">
+            {{ auto_event.poster_image.value | image_url: width: 700 | image_tag: loading: 'eager' }}
+          </div>
+        {% endif %}
         <div class="mtitle">
           NEXT EVENT <span class="jp-gloss">次のイベント</span>
           <span class="meta">{{ auto_event.tour_name.value | upcase }}</span>
@@ -80,6 +85,11 @@
       </div>
     {% elsif fallback_event %}
       <div class="mbox event-panel" data-boot-line style="opacity:0;">
+        {% if fallback_event.settings.poster_image %}
+          <div class="shot" style="aspect-ratio:3/4;margin-bottom:16px;">
+            {{ fallback_event.settings.poster_image | image_url: width: 700 | image_tag: loading: 'eager' }}
+          </div>
+        {% endif %}
         <div class="mtitle">
           NEXT EVENT <span class="jp-gloss">次のイベント</span>
           <span class="meta">{{ fallback_event.settings.event_id | default: 'EVENT_001' }}</span>
@@ -132,7 +142,8 @@
           "default": "ok"
         },
         { "type": "text", "id": "status_label", "label": "Status label", "default": "TICKETS AVAILABLE" },
-        { "type": "url", "id": "ticket_url", "label": "Ticket link" }
+        { "type": "url", "id": "ticket_url", "label": "Ticket link" },
+        { "type": "image_picker", "id": "poster_image", "label": "Poster graphic (optional)" }
       ]
     }
   ],
