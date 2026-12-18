@@ -2,15 +2,23 @@
   Generic page template — for any plain content page (EPK, policies, etc).
   Edit the title/body directly in Shopify admin (Online Store → Pages).
 
-  To embed a PDF (like the EPK) as a large, mobile-friendly inline viewer
-  instead of pasting raw iframe HTML into the body (unreliable on mobile):
-    1. Settings → Custom data → Pages → Add definition
-       Name: PDF embed URL · Namespace and key: custom.pdf_embed_url · Type: URL
-    2. Upload the PDF via Content → Files, copy its link.
-    3. On this page (Online Store → Pages → this page), scroll to
-       "Metafields" → PDF embed URL → paste the file link → Save.
+  Two ways to embed a PDF, in priority order:
+
+  1. PAGE IMAGES (fast, native-feeling, used first if set) — one image per
+     PDF page, shown stacked full-width like a native page.
+     Settings → Metafields and metaobjects → Pages → Add definition
+       Name: PDF pages · Type: File · check "List of values" · Save
+     Then on this page → Metafields → PDF pages → add each page image
+     in order → Save.
+
+  2. PDF VIEWER (fallback if no page images are set) — embeds the actual
+     PDF via Google's viewer. Heavier to load, especially on mobile.
+     Settings → Metafields and metaobjects → Pages → Add definition
+       Name: PDF embed URL · Type: URL · Save
+     Then on this page → Metafields → PDF embed URL → paste the file link.
 {% endcomment %}
 {% liquid
+  assign pdf_pages = page.metafields.custom.pdf_pages.value
   assign pdf_url = page.metafields.custom.pdf_embed_url
 %}
 <div class="cry-container" style="padding-block:64px;max-width:760px;">
@@ -22,7 +30,18 @@
     </div>
   {% endif %}
 
-  {% if pdf_url != blank %}
+  {% if pdf_pages.size > 0 %}
+    <div class="pdf-pages">
+      {% for img in pdf_pages %}
+        {{ img | image_url: width: 1600 | image_tag: loading: 'lazy', alt: page.title | append: ' — page ' | append: forloop.index }}
+      {% endfor %}
+    </div>
+    {% if pdf_url != blank %}
+      <a href="{{ pdf_url }}" class="btn" target="_blank" rel="noopener" style="margin-top:16px;display:inline-block;">
+        OPEN PDF IN NEW TAB
+      </a>
+    {% endif %}
+  {% elsif pdf_url != blank %}
     <iframe
       class="pdf-embed"
       src="https://docs.google.com/viewer?embedded=true&url={{ pdf_url | url_encode }}"
