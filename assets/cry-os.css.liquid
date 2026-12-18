@@ -401,7 +401,7 @@ button { font-family: inherit; }
 .cry-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .cry-grid--4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1024px) { .cry-grid--3, .cry-grid--4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .cry-grid--3, .cry-grid--4 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .cry-grid--3, .cry-grid--4 { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 
 /* -------------------------------------------------------------------------
    Event log row (LIVE page)
@@ -432,17 +432,34 @@ button { font-family: inherit; }
    light "shop mode": restraint/no-new-hues rules still apply while shopping.
    ------------------------------------------------------------------------- */
 
-.product-card { position: relative; }
+.product-card { position: relative; display: flex; flex-direction: column; }
 .product-card__tag {
   position: absolute; top: 10px; left: 10px; z-index: 2;
   font-family: var(--tel); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
   padding: .35em .7em; border: 1px solid var(--amber); color: var(--amber); background: rgba(8,9,11,.75);
 }
 .product-card__tag.sold-out { border-color: var(--ink-faint); color: var(--ink-faint); }
-.product-card__media { aspect-ratio: 4/5; }
-.product-card__info { margin-top: 10px; padding: 14px 16px; }
-.product-card__name { font-family: var(--ui); font-size: 13px; color: var(--ink); text-shadow: 1px 1px 0 #000; }
+.product-card__media {
+  aspect-ratio: 4/5;
+  flex-shrink: 0;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.13),
+              inset 0 3px 26px rgba(120,180,255,.12),
+              0 0 0 1px #000, 0 12px 34px rgba(0,0,0,.65);
+}
+.product-card__info {
+  margin-top: 10px; padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.product-card__name { font-family: var(--ui); font-size: 13px; color: var(--ink); text-shadow: 1px 1px 0 #000; overflow-wrap: break-word; }
 .product-card__price { font-family: var(--tel); font-size: 12px; color: var(--sig-hot); margin-top: 4px; }
+@media (max-width: 640px) {
+  .product-card__info { padding: 10px 12px; }
+  .product-card__name { font-size: 12px; }
+  .product-card__price { font-size: 11px; }
+}
 
 .size-pills { display: flex; gap: 8px; flex-wrap: wrap; }
 .size-pill {
