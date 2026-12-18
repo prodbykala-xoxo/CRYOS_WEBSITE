@@ -86,6 +86,9 @@
     var seen = sessionStorage.getItem("cryOsBooted");
     if (seen) {
       boot.setAttribute("data-skip", "true");
+      boot.querySelectorAll("[data-boot-line]").forEach(function (line) {
+        line.style.opacity = "1";
+      });
     } else {
       try { sessionStorage.setItem("cryOsBooted", "1"); } catch (err) {}
       var lines = boot.querySelectorAll("[data-boot-line]");
