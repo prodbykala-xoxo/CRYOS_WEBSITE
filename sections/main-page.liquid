@@ -1,0 +1,17 @@
+{% comment %}
+  Generic page template — for any plain content page (EPK, policies, etc).
+  Edit the title/body directly in Shopify admin (Online Store → Pages).
+  To embed a PDF (like the EPK), upload it via Content → Files, copy its
+  URL, then in this page's body use the rich text editor's "Show HTML"
+  (<>) button and paste: <iframe src="PASTE-FILE-URL-HERE"></iframe>
+{% endcomment %}
+<div class="cry-container" style="padding-block:64px;max-width:760px;">
+  <div class="mtitle">{{ page.title | upcase }}</div>
+  <div class="article-body">
+    {{ page.content }}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Page", "settings": [] }
+{% endschema %}
