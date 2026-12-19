@@ -17,10 +17,10 @@
         <figcaption>PRODUCT_{{ product.id | modulo: 1000 | prepend: '000' | slice: -3, 3 }}</figcaption>
         {% if product.images.size > 1 %}
           <button type="button" class="gallery-arrow gallery-arrow--prev" data-gallery-prev aria-label="Previous photo">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
           <button type="button" class="gallery-arrow gallery-arrow--next" data-gallery-next aria-label="Next photo">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         {% endif %}
       </div>
