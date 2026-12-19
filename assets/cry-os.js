@@ -79,6 +79,53 @@
   });
 
   /* ---------------------------------------------------------------------
+     Product gallery — thumbnail click swaps the main photo in place,
+     prev/next arrows and touch swipe cycle through it. Degrades to plain
+     links to the full-size image file if JS fails to load.
+     ------------------------------------------------------------------- */
+  document.querySelectorAll("[data-product-gallery]").forEach(function (gallery) {
+    var img = gallery.querySelector("#ProductMainImage");
+    var thumbs = Array.prototype.slice.call(gallery.querySelectorAll("[data-gallery-thumb]"));
+    if (!img || !thumbs.length) return;
+
+    var index = parseInt(gallery.getAttribute("data-index"), 10) || 0;
+
+    function show(i) {
+      index = (i + thumbs.length) % thumbs.length;
+      var thumb = thumbs[index];
+      img.src = thumb.getAttribute("data-full");
+      var alt = thumb.getAttribute("data-alt");
+      if (alt) img.alt = alt;
+      thumbs.forEach(function (t) { t.removeAttribute("data-active"); });
+      thumb.setAttribute("data-active", "true");
+    }
+
+    thumbs.forEach(function (thumb, i) {
+      thumb.addEventListener("click", function (e) {
+        e.preventDefault();
+        show(i);
+      });
+    });
+
+    var prevBtn = gallery.querySelector("[data-gallery-prev]");
+    var nextBtn = gallery.querySelector("[data-gallery-next]");
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(index - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(index + 1); });
+
+    var touchStartX = null;
+    gallery.addEventListener("touchstart", function (e) {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    gallery.addEventListener("touchend", function (e) {
+      if (touchStartX === null) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(dx) < 40) return;
+      show(dx < 0 ? index + 1 : index - 1);
+    });
+  });
+
+  /* ---------------------------------------------------------------------
      Boot sequence — first homepage visit only, session-gated
      ------------------------------------------------------------------- */
   var boot = document.querySelector("[data-boot-sequence]");

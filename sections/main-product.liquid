@@ -1,19 +1,38 @@
 <div class="cry-container" style="padding-block:48px;">
+  {% liquid
+    assign main_image = product.selected_or_first_available_variant.featured_image | default: product.featured_image
+    assign gallery_index = 0
+    for image in product.images
+      if image == main_image
+        assign gallery_index = forloop.index0
+      endif
+    endfor
+  %}
   <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:40px;" class="cry-product-layout">
-    <div>
+    <div data-product-gallery data-index="{{ gallery_index }}">
       <div class="shot" style="aspect-ratio:4/5;">
-        {% if product.selected_or_first_available_variant.featured_image %}
-          {{ product.selected_or_first_available_variant.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', id: 'ProductMainImage' }}
-        {% elsif product.featured_image %}
-          {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', id: 'ProductMainImage' }}
+        {% if main_image %}
+          {{ main_image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', id: 'ProductMainImage' }}
         {% endif %}
         <figcaption>PRODUCT_{{ product.id | modulo: 1000 | prepend: '000' | slice: -3, 3 }}</figcaption>
+        {% if product.images.size > 1 %}
+          <button type="button" class="gallery-arrow gallery-arrow--prev" data-gallery-prev aria-label="Previous photo">&lsaquo;</button>
+          <button type="button" class="gallery-arrow gallery-arrow--next" data-gallery-next aria-label="Next photo">&rsaquo;</button>
+        {% endif %}
       </div>
 
       {% if product.images.size > 1 %}
         <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
           {% for image in product.images %}
-            <a href="{{ image | image_url: width: 1200 }}" class="shot" data-product-thumb style="width:72px;height:72px;flex:none;">
+            <a
+              href="{{ image | image_url: width: 1200 }}"
+              class="shot"
+              data-gallery-thumb
+              data-full="{{ image | image_url: width: 1200 }}"
+              data-alt="{{ image.alt | escape }}"
+              {% if forloop.index0 == gallery_index %}data-active="true"{% endif %}
+              style="width:72px;height:72px;flex:none;"
+            >
               {{ image | image_url: width: 144 | image_tag: loading: 'lazy' }}
             </a>
           {% endfor %}

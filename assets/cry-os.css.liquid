@@ -234,6 +234,21 @@ button { font-family: inherit; }
   background: #05070c;
 }
 .shot img, .shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Product gallery: prev/next arrows on the main photo, active thumbnail */
+.gallery-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(5,7,12,.7); border: 1px solid var(--edge); color: var(--ink);
+  font-size: 22px; line-height: 1; cursor: pointer; padding: 0;
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.gallery-arrow:hover { background: rgba(5,7,12,.92); border-color: var(--sig-hot); color: var(--sig-hot); }
+.gallery-arrow--prev { left: 10px; }
+.gallery-arrow--next { right: 10px; }
+[data-gallery-thumb] { transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+[data-gallery-thumb][data-active="true"] { border-color: var(--sig-hot); box-shadow: 0 0 0 1px var(--sig-hot), 0 10px 30px rgba(0,0,0,.7); }
 .shot figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 12px;
   background: linear-gradient(180deg, transparent, rgba(3,5,10,.94));
