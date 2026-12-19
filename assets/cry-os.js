@@ -84,24 +84,72 @@
      links to the full-size image file if JS fails to load.
      ------------------------------------------------------------------- */
   document.querySelectorAll("[data-product-gallery]").forEach(function (gallery) {
+    var stage = gallery.querySelector(".shot");
     var img = gallery.querySelector("#ProductMainImage");
     var thumbs = Array.prototype.slice.call(gallery.querySelectorAll("[data-gallery-thumb]"));
-    if (!img || !thumbs.length) return;
+    if (!stage || !img || !thumbs.length) return;
 
     var index = parseInt(gallery.getAttribute("data-index"), 10) || 0;
+    var animating = false;
+    var SLIDE_MS = 340;
 
-    function show(i) {
-      index = (i + thumbs.length) % thumbs.length;
-      var thumb = thumbs[index];
-      /* the server-rendered img has a srcset which browsers prefer over
-         src, so it has to go or the swapped src is silently ignored */
-      img.removeAttribute("srcset");
-      img.removeAttribute("sizes");
-      img.src = thumb.getAttribute("data-full");
-      var alt = thumb.getAttribute("data-alt");
-      if (alt) img.alt = alt;
+    function setActiveThumb(i) {
       thumbs.forEach(function (t) { t.removeAttribute("data-active"); });
-      thumb.setAttribute("data-active", "true");
+      thumbs[i].setAttribute("data-active", "true");
+    }
+
+    /* Slides the current photo out and the target photo in over it,
+       direction-aware (1 = next/leftward, -1 = prev/rightward). Runs on a
+       cloned <img> stacked on top of the real one so the swap can animate
+       instead of cutting instantly, then folds the clone's src back into
+       the real #ProductMainImage once the slide finishes. */
+    function show(i, dir) {
+      var newIndex = (i + thumbs.length) % thumbs.length;
+      if (newIndex === index || animating) return;
+      if (dir === undefined) dir = newIndex > index ? 1 : -1;
+      animating = true;
+
+      var thumb = thumbs[newIndex];
+      var fullSrc = thumb.getAttribute("data-full");
+      var alt = thumb.getAttribute("data-alt");
+
+      var incoming = img.cloneNode(false);
+      incoming.removeAttribute("id");
+      incoming.removeAttribute("srcset");
+      incoming.removeAttribute("sizes");
+      incoming.src = fullSrc;
+      if (alt) incoming.alt = alt;
+      incoming.classList.add("gallery-slide-img");
+      incoming.style.transform = "translateX(" + dir * 100 + "%)";
+      stage.insertBefore(incoming, img.nextSibling);
+
+      img.classList.add("gallery-slide-img");
+      incoming.getBoundingClientRect(); /* force layout before transitioning */
+
+      requestAnimationFrame(function () {
+        img.style.transition = incoming.style.transition = "transform " + SLIDE_MS + "ms var(--ease)";
+        img.style.transform = "translateX(" + -dir * 100 + "%)";
+        incoming.style.transform = "translateX(0%)";
+      });
+
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        img.src = fullSrc;
+        if (alt) img.alt = alt;
+        img.style.transition = "";
+        img.style.transform = "";
+        img.classList.remove("gallery-slide-img");
+        incoming.remove();
+        index = newIndex;
+        setActiveThumb(index);
+        animating = false;
+      }
+      incoming.addEventListener("transitionend", finish);
+      setTimeout(finish, SLIDE_MS + 80); /* fallback in case transitionend never fires */
     }
 
     thumbs.forEach(function (thumb, i) {
@@ -113,8 +161,8 @@
 
     var prevBtn = gallery.querySelector("[data-gallery-prev]");
     var nextBtn = gallery.querySelector("[data-gallery-next]");
-    if (prevBtn) prevBtn.addEventListener("click", function () { show(index - 1); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { show(index + 1); });
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(index - 1, -1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(index + 1, 1); });
 
     var touchStartX = null;
     gallery.addEventListener("touchstart", function (e) {
@@ -125,7 +173,7 @@
       var dx = e.changedTouches[0].clientX - touchStartX;
       touchStartX = null;
       if (Math.abs(dx) < 40) return;
-      show(dx < 0 ? index + 1 : index - 1);
+      show(dx < 0 ? index + 1 : index - 1, dx < 0 ? 1 : -1);
     });
   });
 

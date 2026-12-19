@@ -235,7 +235,9 @@ button { font-family: inherit; }
 }
 .shot img, .shot video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* Product gallery: prev/next arrows on the main photo, active thumbnail */
+/* Product gallery: prev/next arrows on the main photo, active thumbnail,
+   slide transition (two stacked images animated via transform) */
+.gallery-slide-img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 .gallery-arrow {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
   width: 40px; height: 40px; border-radius: 50%;
@@ -253,7 +255,7 @@ button { font-family: inherit; }
 [data-gallery-thumb] { transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
 [data-gallery-thumb][data-active="true"] { border-color: var(--sig-hot); box-shadow: 0 0 0 1px var(--sig-hot), 0 10px 30px rgba(0,0,0,.7); }
 .shot figcaption {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 12px;
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 9px 12px; z-index: 2;
   background: linear-gradient(180deg, transparent, rgba(3,5,10,.94));
   font-family: var(--tel); font-size: 14px; letter-spacing: .13em; color: var(--sig-hot);
 }
