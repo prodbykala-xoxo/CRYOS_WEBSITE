@@ -34,7 +34,7 @@
         "type": "url",
         "id": "top_bar_link",
         "label": "Message link",
-        "default": "/pages/live"
+        "info": "Defaults to /pages/live when left blank."
       }
     ]
   }

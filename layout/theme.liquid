@@ -24,11 +24,7 @@
     <div class="cry-bar__left">
       <span class="dot" aria-hidden="true"></span>
       {% if settings.top_bar_message != blank %}
-        {% if settings.top_bar_link != blank %}
-          <a href="{{ settings.top_bar_link }}">{{ settings.top_bar_message }}</a>
-        {% else %}
-          <span>{{ settings.top_bar_message }}</span>
-        {% endif %}
+        <a href="{{ settings.top_bar_link | default: '/pages/live' }}">{{ settings.top_bar_message }}</a>
       {% endif %}
     </div>
     <div class="cry-bar__right">
