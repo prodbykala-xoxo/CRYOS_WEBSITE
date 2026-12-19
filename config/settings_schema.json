@@ -11,6 +11,30 @@
       {
         "type": "paragraph",
         "content": "Colors and type are fixed by the CRY OS design system (see /docs/design-system.md and /docs/cry-os-one-sheet.md) and are not exposed here — the palette is deliberately restrained and should not be edited per-merchant."
+      },
+      {
+        "type": "text",
+        "id": "artist_name",
+        "label": "Artist name",
+        "info": "Shown in the title bar, header, footer and homepage heading instead of the shop's admin name.",
+        "default": "KALA"
+      }
+    ]
+  },
+  {
+    "name": "Top bar",
+    "settings": [
+      {
+        "type": "text",
+        "id": "top_bar_message",
+        "label": "Message",
+        "default": "RE:UNION \u00b7 2027.03.07 TOKYO \u00b7 TICKET LOTTERY CLOSES JAN 11"
+      },
+      {
+        "type": "url",
+        "id": "top_bar_link",
+        "label": "Message link",
+        "default": "/pages/live"
       }
     ]
   }

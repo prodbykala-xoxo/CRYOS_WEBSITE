@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{{ page_title }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+  <title>{{ page_title }}{% unless page_title contains settings.artist_name %} · {{ settings.artist_name }}{% endunless %}</title>
   {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   <link rel="canonical" href="{{ canonical_url }}">
-  <link rel="icon" type="image/png" href="{{ 'logo-square-black.png' | asset_url }}">
+  <link rel="icon" type="image/png" href="{{ 'logo-kala-black.png' | asset_url }}">
 
   {{ content_for_header }}
 
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Space+Mono:wght@400;700&family=Share+Tech+Mono&family=Press+Start+2P&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
-<body class="screen">
+<body>
 
   <div class="cry-sigil" aria-hidden="true"></div>
   <div class="vig" aria-hidden="true"></div>
@@ -23,11 +23,16 @@
   <div class="cry-bar cry-bar--top">
     <div class="cry-bar__left">
       <span class="dot" aria-hidden="true"></span>
-      <span>CRY OS v2.6 · SESSION LIVE</span>
-      <span>{{ template.name | default: 'index' | upcase }}</span>
+      {% if settings.top_bar_message != blank %}
+        {% if settings.top_bar_link != blank %}
+          <a href="{{ settings.top_bar_link }}">{{ settings.top_bar_message }}</a>
+        {% else %}
+          <span>{{ settings.top_bar_message }}</span>
+        {% endif %}
+      {% endif %}
     </div>
     <div class="cry-bar__right">
-      <span>{{ shop.name | upcase }}</span>
+      <span>{{ settings.artist_name | upcase }}</span>
       <span>{{ 'now' | date: "%Y.%m.%d %H:%M" }}</span>
     </div>
   </div>

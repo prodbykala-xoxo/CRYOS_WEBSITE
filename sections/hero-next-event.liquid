@@ -21,7 +21,7 @@
   assign fallback_event = section.blocks.first
 %}
 
-<div class="cry-hero" data-boot-sequence>
+<div class="cry-hero screen" data-boot-sequence>
   <div class="cry-hero__media">
     {% if section.settings.background_video != blank %}
       {{ section.settings.background_video | video_tag: autoplay: true, loop: true, muted: true, controls: false }}
@@ -50,7 +50,7 @@
       <div class="cry-boot-line" style="font-family:var(--tel);font-size:12px;color:var(--ink-faint);letter-spacing:.1em;">&gt; decrypting identity ............ <span class="status ok">OK</span></div>
     </div>
 
-    <h1 class="cry-hero__title" data-boot-line style="opacity:0;">{{ shop.name | default: 'KALA' }}</h1>
+    <h1 class="cry-hero__title" data-boot-line style="opacity:0;">{{ settings.artist_name }}</h1>
 
     <div class="cry-hero__ctas" data-boot-line style="opacity:0;">
       <a href="{{ routes.all_products_collection_url }}" class="btn solid">SHOP MERCH</a>

@@ -1,10 +1,12 @@
 <header class="cry-header">
-  <a href="{{ routes.root_url }}" class="cry-header__logo" aria-label="{{ shop.name | default: 'KALA' }}">
-    <img src="{{ 'logo-white.png' | asset_url }}" alt="{{ shop.name | default: 'KALA' }}" width="120" height="72" style="height:28px;width:auto;display:block;">
+  <a href="{{ routes.root_url }}" class="cry-header__logo" aria-label="{{ settings.artist_name }}">
+    <img src="{{ 'logo-kala-white.png' | asset_url }}" alt="{{ settings.artist_name }}" width="92" height="68" style="height:44px;width:auto;display:block;">
   </a>
 
   <nav class="cry-header__nav" aria-label="Primary">
     <a href="{{ routes.all_products_collection_url }}">Shop</a>
+    <a href="{{ pages.live.url | default: '/pages/live' }}">Live</a>
+    <a href="{{ routes.root_url }}#music">Music</a>
     <a href="{{ pages.epk.url | default: '/pages/epk' }}">EPK</a>
   </nav>
 
