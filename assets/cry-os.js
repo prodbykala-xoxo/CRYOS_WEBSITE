@@ -93,6 +93,10 @@
     function show(i) {
       index = (i + thumbs.length) % thumbs.length;
       var thumb = thumbs[index];
+      /* the server-rendered img has a srcset which browsers prefer over
+         src, so it has to go or the swapped src is silently ignored */
+      img.removeAttribute("srcset");
+      img.removeAttribute("sizes");
       img.src = thumb.getAttribute("data-full");
       var alt = thumb.getAttribute("data-alt");
       if (alt) img.alt = alt;

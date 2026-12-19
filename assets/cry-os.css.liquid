@@ -240,12 +240,13 @@ button { font-family: inherit; }
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
   width: 40px; height: 40px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
+  line-height: 0;
   background: rgba(5,7,12,.75); border: 1px solid var(--edge); color: var(--ink);
-  cursor: pointer; padding: 0;
+  cursor: pointer; padding: 0; margin: 0;
   box-shadow: 0 0 0 1px #000, 0 6px 16px rgba(0,0,0,.6);
   transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
-.gallery-arrow svg { display: block; }
+.gallery-arrow svg { display: block; flex: none; }
 .gallery-arrow:hover { background: rgba(5,7,12,.92); border-color: var(--sig-hot); color: var(--sig-hot); }
 .gallery-arrow--prev { left: 12px; }
 .gallery-arrow--next { right: 12px; }
