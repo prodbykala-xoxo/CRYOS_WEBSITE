@@ -141,15 +141,48 @@
     <section class="cry-section">
       <div class="cry-section__head">
         <h2 class="cry-section__title" style="font-size:22px;">LIVE HISTORY</h2>
-        <span class="meta" style="font-family:var(--tel);font-size:14px;color:var(--ink-faint);">{{ section.blocks.size }} SHOWS</span>
+        <span class="meta" style="font-family:var(--tel);font-size:14px;color:var(--ink-faint);">{{ section.blocks.size }} ENTRIES</span>
       </div>
-      <div class="cry-muted">
+      <div class="cry-grid cry-grid--3 cry-muted">
         {% for block in section.blocks %}
-          <div class="event-row" {{ block.shopify_attributes }}>
-            <span class="event-row__id">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>
-            <span class="event-row__date">{{ block.settings.date }}</span>
-            <span class="event-row__place">{{ block.settings.tour }}<span class="sub">{{ block.settings.venue }}</span></span>
-          </div>
+          <article class="history-card" {{ block.shopify_attributes }}>
+            <div class="history-card__media">
+              {% if block.settings.poster %}
+                {{ block.settings.poster | image_url: width: 500 | image_tag: loading: 'lazy' }}
+              {% endif %}
+              <span class="history-card__status">COMPLETE</span>
+            </div>
+            <div class="history-card__info">
+              <div class="history-card__date">{{ block.settings.date }}</div>
+              <div class="history-card__name">{{ block.settings.tour }}</div>
+
+              {% if block.settings.venue != blank %}
+                <div class="history-card__row"><span class="k">VENUE</span>{{ block.settings.venue }}</div>
+              {% endif %}
+
+              {% if block.settings.kind == 'tour' %}
+                {% if block.settings.cities != blank %}
+                  <div class="history-card__row"><span class="k">CITIES</span></div>
+                  <div class="chip-row">
+                    {% assign cities = block.settings.cities | split: ',' %}
+                    {% for city in cities %}<span class="chip">{{ city | strip }}</span>{% endfor %}
+                  </div>
+                {% endif %}
+              {% else %}
+                {% if block.settings.location != blank %}
+                  <div class="history-card__row"><span class="k">LOCATION</span>{{ block.settings.location }}</div>
+                {% endif %}
+              {% endif %}
+
+              {% if block.settings.lineup != blank %}
+                <div class="history-card__row"><span class="k">LINEUP</span></div>
+                <div class="chip-row">
+                  {% assign bands = block.settings.lineup | split: ',' %}
+                  {% for band in bands %}<span class="chip">{{ band | strip }}</span>{% endfor %}
+                </div>
+              {% endif %}
+            </div>
+          </article>
         {% endfor %}
       </div>
     </section>
@@ -197,9 +230,23 @@
       "type": "past_show",
       "name": "Past show",
       "settings": [
+        { "type": "image_picker", "id": "poster", "label": "Poster" },
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Type",
+          "options": [
+            { "value": "show", "label": "One-off show" },
+            { "value": "tour", "label": "Tour" }
+          ],
+          "default": "show"
+        },
         { "type": "text", "id": "date", "label": "Date" },
-        { "type": "text", "id": "tour", "label": "Tour / event name" },
-        { "type": "text", "id": "venue", "label": "Venue" }
+        { "type": "text", "id": "tour", "label": "Tour / show name" },
+        { "type": "text", "id": "venue", "label": "Venue", "info": "The specific venue (or lead/home venue for a tour)." },
+        { "type": "text", "id": "location", "label": "Location", "info": "One-off shows only: city / country." },
+        { "type": "text", "id": "cities", "label": "Cities included", "info": "Tours only. Comma-separated, e.g. Tokyo, Osaka, Nagoya" },
+        { "type": "text", "id": "lineup", "label": "Lineup / bands", "info": "Comma-separated, e.g. KALA, Guest Band, Support Act" }
       ]
     }
   ],
@@ -207,18 +254,14 @@
     {
       "name": "Live page",
       "blocks": [
-        { "type": "past_show", "settings": { "date": "2026.08.19", "tour": "LIGHT FADE tour", "venue": "東京 clubasia" } },
-        { "type": "past_show", "settings": { "date": "2026.07.30", "tour": "LIGHT FADE tour", "venue": "大阪 Yogibo HOLY MOUNTAIN" } },
-        { "type": "past_show", "settings": { "date": "2026.07.29", "tour": "LIGHT FADE tour", "venue": "名古屋 CLUB UPSET" } },
-        { "type": "past_show", "settings": { "date": "2026.05.14", "tour": "NEW HORIZON TOUR 2026", "venue": "Yogibo META VALLEY" } },
-        { "type": "past_show", "settings": { "date": "2026.02.22", "tour": "SEKAI//DIVIDE tour", "venue": "東京 Spotify O-West" } },
-        { "type": "past_show", "settings": { "date": "2026.02.13", "tour": "SEKAI//DIVIDE tour", "venue": "大阪 Yogibo META VALLEY" } },
-        { "type": "past_show", "settings": { "date": "2026.02.11", "tour": "SEKAI//DIVIDE tour", "venue": "名古屋 JAMMIN'" } },
-        { "type": "past_show", "settings": { "date": "2025.10.13", "tour": "the 冠 pre. 大冠祭 2025", "venue": "川崎 CLUB CITTA'" } },
-        { "type": "past_show", "settings": { "date": "2025.10", "tour": "INMUFE 2025", "venue": "Incheon, Korea" } },
-        { "type": "past_show", "settings": { "date": "2025.08", "tour": "NEW HORIZON FEST 2025", "venue": "幕張メッセ Makuhari Messe" } },
-        { "type": "past_show", "settings": { "date": "2025.05.10", "tour": "花冷え。pre. 春の大解放祭 2025", "venue": "KT Zepp Yokohama" } },
-        { "type": "past_show", "settings": { "date": "2025.02.04–06", "tour": "Master BLAST Tour", "venue": "duo MUSIC EXCHANGE" } }
+        { "type": "past_show", "settings": { "kind": "tour", "date": "2026.07.29–08.19", "tour": "LIGHT FADE tour", "cities": "名古屋 CLUB UPSET, 大阪 Yogibo HOLY MOUNTAIN, 東京 clubasia" } },
+        { "type": "past_show", "settings": { "kind": "show", "date": "2026.05.14", "tour": "NEW HORIZON TOUR 2026", "venue": "Yogibo META VALLEY" } },
+        { "type": "past_show", "settings": { "kind": "tour", "date": "2026.02.11–02.22", "tour": "SEKAI//DIVIDE tour", "cities": "名古屋 JAMMIN', 大阪 Yogibo META VALLEY, 東京 Spotify O-West" } },
+        { "type": "past_show", "settings": { "kind": "show", "date": "2025.10.13", "tour": "the 冠 pre. 大冠祭 2025", "venue": "川崎 CLUB CITTA'" } },
+        { "type": "past_show", "settings": { "kind": "show", "date": "2025.10", "tour": "INMUFE 2025", "venue": "Incheon, Korea" } },
+        { "type": "past_show", "settings": { "kind": "show", "date": "2025.08", "tour": "NEW HORIZON FEST 2025", "venue": "幕張メッセ Makuhari Messe" } },
+        { "type": "past_show", "settings": { "kind": "show", "date": "2025.05.10", "tour": "花冷え。pre. 春の大解放祭 2025", "venue": "KT Zepp Yokohama" } },
+        { "type": "past_show", "settings": { "kind": "show", "date": "2025.02.04–06", "tour": "Master BLAST Tour", "venue": "duo MUSIC EXCHANGE" } }
       ]
     }
   ]

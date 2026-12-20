@@ -489,6 +489,43 @@ button { font-family: inherit; }
 .cry-muted { filter: grayscale(.55) brightness(.85); }
 
 /* -------------------------------------------------------------------------
+   History card (LIVE page) — a past show or tour: poster + facts, with
+   a status tag symbolizing it's finished. Sits inside .cry-muted above.
+   ------------------------------------------------------------------------- */
+.history-card { position: relative; display: flex; flex-direction: column; }
+.history-card__media {
+  position: relative;
+  aspect-ratio: 3/4;
+  flex-shrink: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.history-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.history-card__status {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  font-family: var(--tel); font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+  padding: .35em .7em; border: 1px solid var(--ink-faint); color: var(--ink-faint); background: rgba(8,9,11,.75);
+}
+.history-card__info {
+  margin-top: 10px; padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.history-card__date { font-family: var(--tel); font-size: 14px; color: var(--ink-faint); letter-spacing: .06em; }
+.history-card__name { font-family: var(--ui); font-size: 14px; color: var(--ink); text-shadow: 1px 1px 0 #000; margin-top: 2px; overflow-wrap: break-word; }
+.history-card__row { font-family: var(--tel); font-size: 14px; color: var(--ink-dim); margin-top: 8px; }
+.history-card__row .k { color: var(--ink-faint); letter-spacing: .1em; margin-right: 6px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip {
+  display: inline-block;
+  font-family: var(--tel); font-size: 14px; letter-spacing: .04em;
+  padding: .3em .6em; border: 1px solid var(--line); color: var(--ink-dim);
+}
+
+/* -------------------------------------------------------------------------
    Product card — stays inside the CRY OS dark system (shot + flat mbox),
    large clean photography per the dropdead.world pattern but no separate
    light "shop mode": restraint/no-new-hues rules still apply while shopping.
