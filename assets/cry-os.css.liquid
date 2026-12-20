@@ -555,6 +555,15 @@ button { font-family: inherit; }
   padding: .3em .6em; border: 1px solid var(--line); color: var(--ink-dim);
 }
 
+/* Live History on mobile: one card at a time, full width, and trimmed
+   down to just date + name - card body length varied a lot (venue,
+   cities, lineup chips all optional) which looked uneven stacked. */
+@media (max-width: 640px) {
+  .cry-history-grid { grid-template-columns: 1fr; }
+  .history-card__row,
+  .history-card .chip-row { display: none; }
+}
+
 /* -------------------------------------------------------------------------
    Show gallery (per-show photo page) — a masonry-style collage with
    CRY OS "dialogue" note bubbles pinned to a corner/edge of each photo,

@@ -159,7 +159,7 @@
         <h2 class="cry-section__title" style="font-size:22px;">LIVE HISTORY</h2>
         <span class="meta" style="font-family:var(--tel);font-size:14px;color:var(--ink-faint);">{{ section.blocks.size }} ENTRIES</span>
       </div>
-      <div class="cry-grid cry-grid--3 cry-muted">
+      <div class="cry-grid cry-grid--3 cry-muted cry-history-grid">
         {% for block in section.blocks %}
           <article class="history-card" {{ block.shopify_attributes }}>
             {% if block.settings.page_url != blank %}
