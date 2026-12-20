@@ -1,14 +1,14 @@
 {% comment %}
-  Music section (homepage, #music — matches the nav's Music link).
-  Each "Song" block is a title bar + 2 equal-size image buttons (MV /
-  Stream). The title bar is a fixed height and the buttons are a fixed
-  aspect ratio, so every song block comes out the same total size no
-  matter how long the title is or whether every link is filled in.
+  The Music page (/pages/music). Each "Song" block is a title bar + 2
+  equal-size image buttons (MV / Stream). The title bar is a fixed
+  height and the buttons are a fixed aspect ratio, so every song block
+  comes out the same total size no matter how long the title is or
+  whether every link is filled in.
 {% endcomment %}
 
-<section class="cry-section cry-section--music cry-container" id="music">
-  <div class="cry-section__head">
-    <h2 class="cry-section__title">MUSIC <span class="jp-gloss" style="font-size:16px;">音楽</span></h2>
+<div class="cry-container" style="padding-block:48px;max-width:1100px;">
+  <div class="cry-section__head" style="margin-bottom:28px;">
+    <h1 class="cry-section__title" style="font-size:clamp(26px,4vw,40px);">MUSIC <span class="jp-gloss" style="font-size:16px;">音楽</span></h1>
   </div>
 
   {% if section.blocks.size > 0 %}
@@ -54,7 +54,7 @@
   {% else %}
     <p class="status pending">No songs yet — add "Song" blocks in the theme editor.</p>
   {% endif %}
-</section>
+</div>
 
 {% schema %}
 {

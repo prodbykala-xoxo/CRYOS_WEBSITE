@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "music": {
+      "type": "music-grid"
+    }
+  },
+  "order": ["music"]
+}
