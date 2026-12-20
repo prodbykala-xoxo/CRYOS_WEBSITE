@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "gallery": {
+      "type": "show-gallery"
+    }
+  },
+  "order": ["gallery"]
+}
