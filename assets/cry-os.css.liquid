@@ -526,7 +526,11 @@ button { font-family: inherit; }
   border-radius: 5px;
   overflow: hidden;
 }
-.history-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.history-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s var(--ease); }
+.history-card__link { position: absolute; inset: 0; z-index: 3; }
+.history-card:has(.history-card__link) { cursor: pointer; }
+.history-card:has(.history-card__link):hover .history-card__media { border-color: var(--sig-hot); }
+.history-card:has(.history-card__link):hover .history-card__media img { transform: scale(1.04); }
 .history-card__status {
   position: absolute; top: 10px; left: 10px; z-index: 2;
   font-family: var(--tel); font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
@@ -548,6 +552,39 @@ button { font-family: inherit; }
   font-family: var(--tel); font-size: 14px; letter-spacing: .04em;
   padding: .3em .6em; border: 1px solid var(--line); color: var(--ink-dim);
 }
+
+/* -------------------------------------------------------------------------
+   Show gallery (per-show photo page) — a masonry-style collage with
+   CRY OS "dialogue" note bubbles pinned to a corner/edge of each photo,
+   like an MMORPG NPC callout popped up over the scene.
+   ------------------------------------------------------------------------- */
+.gallery-collage { columns: 3; column-gap: 20px; }
+@media (max-width: 1024px) { .gallery-collage { columns: 2; } }
+@media (max-width: 640px) { .gallery-collage { columns: 1; } }
+.gallery-photo {
+  position: relative; break-inside: avoid; margin: 0 0 20px;
+  border: 1px solid var(--line); border-radius: 5px; overflow: hidden;
+  box-shadow: 0 0 0 1px #000, 0 12px 34px rgba(0,0,0,.5);
+}
+.gallery-photo img { display: block; width: 100%; height: auto; }
+
+.photo-note {
+  position: absolute; z-index: 3; max-width: 60%;
+  background: rgba(8,10,14,.88); border: 1px solid var(--edge); border-radius: 3px;
+  padding: .55em .75em; margin: 10px;
+  font-family: var(--tel); font-size: 14px; line-height: 1.4; color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0,0,0,.55);
+}
+.photo-note::before {
+  content: ""; position: absolute; top: -3px; left: -3px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--sig-hot);
+}
+.photo-note--top-left { top: 0; left: 0; }
+.photo-note--top-right { top: 0; right: 0; }
+.photo-note--bottom-left { bottom: 0; left: 0; }
+.photo-note--bottom-right { bottom: 0; right: 0; }
+.photo-note--top-center { top: 0; left: 50%; transform: translateX(-50%); }
+.photo-note--bottom-center { bottom: 0; left: 50%; transform: translateX(-50%); }
 
 /* -------------------------------------------------------------------------
    Product card — stays inside the CRY OS dark system (shot + flat mbox),

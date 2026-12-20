@@ -146,6 +146,9 @@
       <div class="cry-grid cry-grid--3 cry-muted">
         {% for block in section.blocks %}
           <article class="history-card" {{ block.shopify_attributes }}>
+            {% if block.settings.page_url != blank %}
+              <a href="{{ block.settings.page_url }}" class="history-card__link" aria-label="View the gallery for {{ block.settings.tour }}"></a>
+            {% endif %}
             <div class="history-card__media">
               {% if block.settings.poster %}
                 {{ block.settings.poster | image_url: width: 500 | image_tag: loading: 'lazy' }}
@@ -231,6 +234,7 @@
       "name": "Past show",
       "settings": [
         { "type": "image_picker", "id": "poster", "label": "Poster" },
+        { "type": "url", "id": "page_url", "label": "Gallery page link", "info": "Optional. Makes the whole card a button to a dedicated photo gallery page for this show/tour." },
         {
           "type": "select",
           "id": "kind",

@@ -1,0 +1,107 @@
+{% comment %}
+  Photo gallery page for one past show/tour (e.g. /pages/clubcry). Linked
+  to from a "Past show" card on the Live page via its "Gallery page link"
+  setting. Each "Photo" block can carry up to 3 short notes, pinned to a
+  corner/edge of that photo like a CRY OS dialogue callout.
+{% endcomment %}
+
+<div class="cry-container" style="padding-block:48px;max-width:1100px;">
+  <div class="cry-section__head" style="margin-bottom:28px;">
+    <div>
+      <h1 class="cry-section__title" style="font-size:clamp(26px,4vw,40px);">{{ section.settings.title | default: 'SHOW GALLERY' }}</h1>
+      {% if section.settings.subtitle != blank %}
+        <div class="meta" style="font-family:var(--tel);font-size:14px;color:var(--ink-faint);margin-top:6px;">{{ section.settings.subtitle }}</div>
+      {% endif %}
+    </div>
+    <a href="{{ pages.live.url | default: '/pages/live' }}" class="btn">&larr; LIVE HISTORY</a>
+  </div>
+
+  {% if section.blocks.size > 0 %}
+    <div class="gallery-collage">
+      {% for block in section.blocks %}
+        <figure class="gallery-photo" {{ block.shopify_attributes }}>
+          {% if block.settings.image %}
+            {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy' }}
+          {% endif %}
+          {% for i in (1..3) %}
+            {% assign note_key = 'note_' | append: i | append: '_text' %}
+            {% assign pos_key = 'note_' | append: i | append: '_position' %}
+            {% assign note_text = block.settings[note_key] %}
+            {% assign note_pos = block.settings[pos_key] %}
+            {% if note_text != blank %}
+              <div class="photo-note photo-note--{{ note_pos }}">{{ note_text }}</div>
+            {% endif %}
+          {% endfor %}
+        </figure>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="status pending">No photos yet — add "Photo" blocks in the theme editor.</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Show gallery",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "SHOW GALLERY" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "info": "e.g. tour name, date, venue — shown under the title." }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "header", "content": "Notes (optional, up to 3)" },
+        { "type": "textarea", "id": "note_1_text", "label": "Note 1 text" },
+        {
+          "type": "select", "id": "note_1_position", "label": "Note 1 position", "default": "top-left",
+          "options": [
+            { "value": "top-left", "label": "Top left" },
+            { "value": "top-center", "label": "Top center" },
+            { "value": "top-right", "label": "Top right" },
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom center" },
+            { "value": "bottom-right", "label": "Bottom right" }
+          ]
+        },
+        { "type": "textarea", "id": "note_2_text", "label": "Note 2 text" },
+        {
+          "type": "select", "id": "note_2_position", "label": "Note 2 position", "default": "bottom-right",
+          "options": [
+            { "value": "top-left", "label": "Top left" },
+            { "value": "top-center", "label": "Top center" },
+            { "value": "top-right", "label": "Top right" },
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom center" },
+            { "value": "bottom-right", "label": "Bottom right" }
+          ]
+        },
+        { "type": "textarea", "id": "note_3_text", "label": "Note 3 text" },
+        {
+          "type": "select", "id": "note_3_position", "label": "Note 3 position", "default": "bottom-left",
+          "options": [
+            { "value": "top-left", "label": "Top left" },
+            { "value": "top-center", "label": "Top center" },
+            { "value": "top-right", "label": "Top right" },
+            { "value": "bottom-left", "label": "Bottom left" },
+            { "value": "bottom-center", "label": "Bottom center" },
+            { "value": "bottom-right", "label": "Bottom right" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Show gallery",
+      "blocks": [
+        { "type": "photo" },
+        { "type": "photo" },
+        { "type": "photo" }
+      ]
+    }
+  ]
+}
+{% endschema %}
