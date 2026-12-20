@@ -38,13 +38,6 @@
     assign live_sub = fallback_event.settings.date | default: live_sub
   endif
 
-  assign shop_collection = collections[section.settings.shop_tile_collection]
-  assign shop_tile_image = nil
-  if shop_collection and shop_collection.image
-    assign shop_tile_image = shop_collection.image
-  elsif shop_collection and shop_collection.products.first
-    assign shop_tile_image = shop_collection.products.first.featured_image
-  endif
 %}
 
 <div class="cry-hero screen" data-boot-sequence>
@@ -93,7 +86,7 @@
       <a href="{{ routes.all_products_collection_url }}" class="cry-menu__tile">
         <span class="cry-menu__tag">SHOP</span>
         <div class="cry-menu__media">
-          {% if shop_tile_image %}{{ shop_tile_image | image_url: width: 600 | image_tag: loading: 'eager' }}{% endif %}
+          {% if section.settings.shop_tile_image %}{{ section.settings.shop_tile_image | image_url: width: 600 | image_tag: loading: 'eager' }}{% endif %}
         </div>
         <div class="cry-menu__body">
           <div class="cry-menu__title">SHOP MERCH</div>
@@ -122,7 +115,7 @@
     { "type": "image_picker", "id": "background_image", "label": "Background image (overrides rotation)" },
     { "type": "video", "id": "background_video", "label": "Background video (overrides image + rotation)" },
     { "type": "checkbox", "id": "enable_rotation", "label": "Cycle through hero photo rotation when no image/video is set", "default": true },
-    { "type": "collection", "id": "shop_tile_collection", "label": "Shop tile thumbnail", "info": "Picture for the SHOP tile below — uses this collection's image, or its first product's photo. Leave blank for a plain panel." },
+    { "type": "image_picker", "id": "shop_tile_image", "label": "Shop tile thumbnail", "info": "Leave blank for a plain panel." },
     { "type": "image_picker", "id": "epk_tile_image", "label": "Press/EPK tile thumbnail", "info": "Leave blank for a plain panel." }
   ],
   "blocks": [
