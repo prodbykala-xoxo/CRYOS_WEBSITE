@@ -23,7 +23,10 @@
     "shop": {
       "type": "shop-teaser",
       "settings": { "products_to_show": 8 }
+    },
+    "music": {
+      "type": "music-grid"
     }
   },
-  "order": ["hero", "shop"]
+  "order": ["hero", "shop", "music"]
 }

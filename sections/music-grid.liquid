@@ -1,0 +1,89 @@
+{% comment %}
+  Music section (homepage, #music — matches the nav's Music link).
+  Each "Song" block is a title bar + 2 equal-size image buttons (MV /
+  Stream). The title bar is a fixed height and the buttons are a fixed
+  aspect ratio, so every song block comes out the same total size no
+  matter how long the title is or whether every link is filled in.
+{% endcomment %}
+
+<section class="cry-section cry-section--music cry-container" id="music">
+  <div class="cry-section__head">
+    <h2 class="cry-section__title">MUSIC <span class="jp-gloss" style="font-size:16px;">音楽</span></h2>
+  </div>
+
+  {% if section.blocks.size > 0 %}
+    <div class="music-grid">
+      {% for block in section.blocks %}
+        <div class="music-card" {{ block.shopify_attributes }}>
+          <div class="music-card__title">{{ block.settings.title | default: 'UNTITLED' }}</div>
+          <div class="music-card__buttons">
+            {% if block.settings.mv_url != blank %}
+              <a href="{{ block.settings.mv_url }}" class="music-card__btn" target="_blank" rel="noopener" aria-label="{{ block.settings.title }} — watch the MV">
+                <span class="music-card__tag">MV</span>
+                <div class="music-card__media">
+                  {% if block.settings.mv_image %}
+                    {{ block.settings.mv_image | image_url: width: 500 | image_tag: loading: 'lazy' }}
+                  {% endif %}
+                </div>
+              </a>
+            {% else %}
+              <div class="music-card__btn music-card__btn--empty" aria-hidden="true">
+                <span class="music-card__tag">MV</span>
+                <div class="music-card__media"></div>
+              </div>
+            {% endif %}
+            {% if block.settings.stream_url != blank %}
+              <a href="{{ block.settings.stream_url }}" class="music-card__btn" target="_blank" rel="noopener" aria-label="{{ block.settings.title }} — stream it">
+                <span class="music-card__tag">STREAM</span>
+                <div class="music-card__media">
+                  {% if block.settings.stream_image %}
+                    {{ block.settings.stream_image | image_url: width: 500 | image_tag: loading: 'lazy' }}
+                  {% endif %}
+                </div>
+              </a>
+            {% else %}
+              <div class="music-card__btn music-card__btn--empty" aria-hidden="true">
+                <span class="music-card__tag">STREAM</span>
+                <div class="music-card__media"></div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="status pending">No songs yet — add "Song" blocks in the theme editor.</p>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Music",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "song",
+      "name": "Song",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Song title" },
+        { "type": "header", "content": "MV button" },
+        { "type": "image_picker", "id": "mv_image", "label": "MV image" },
+        { "type": "url", "id": "mv_url", "label": "MV link", "info": "e.g. the YouTube video. Leave blank to hide this button." },
+        { "type": "header", "content": "Stream button" },
+        { "type": "image_picker", "id": "stream_image", "label": "Stream image" },
+        { "type": "url", "id": "stream_url", "label": "Stream link", "info": "e.g. a smart link or Spotify. Leave blank to hide this button." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Music",
+      "blocks": [
+        { "type": "song" },
+        { "type": "song" },
+        { "type": "song" }
+      ]
+    }
+  ]
+}
+{% endschema %}

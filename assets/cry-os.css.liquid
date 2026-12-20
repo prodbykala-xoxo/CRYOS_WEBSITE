@@ -481,6 +481,35 @@ button { font-family: inherit; }
 .cry-section__title { font-size: 32px; }
 .cry-section--music { padding-block: 40px; } /* deliberately smaller than LIVE/SHOP/MEDIA */
 
+/* Music grid — each song is a fixed-height title bar + 2 equal
+   aspect-ratio:1/1 image buttons (MV / Stream), so every card is the
+   same size regardless of title length or how many links are filled in. */
+.music-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.music-card { display: flex; flex-direction: column; gap: 10px; }
+.music-card__title {
+  font-family: var(--disp); font-size: 18px; color: var(--ink);
+  height: 2.6em; display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 0 10px; border: 1px solid var(--edge); border-radius: 5px; background: var(--panel);
+}
+.music-card__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.music-card__btn {
+  position: relative; display: block; aspect-ratio: 1/1; overflow: hidden;
+  border: 1px solid var(--edge); border-radius: 5px; background: var(--panel);
+  box-shadow: 0 0 0 1px #000;
+}
+.music-card__btn--empty { opacity: .4; }
+.music-card__tag {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  font-family: var(--tel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  padding: .3em .6em; border: 1px solid var(--sig-hot); color: var(--sig-hot); background: rgba(8,9,11,.75);
+}
+.music-card__media { position: absolute; inset: 0; z-index: 0; }
+.music-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s var(--ease); }
+.music-card__btn:hover .music-card__media img,
+.music-card__btn:focus-visible .music-card__media img { transform: scale(1.04); }
+@media (max-width: 1024px) { .music-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .music-grid { grid-template-columns: 1fr; } }
+
 .cry-grid { display: grid; gap: 20px; }
 .cry-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .cry-grid--4 { grid-template-columns: repeat(4, 1fr); }
