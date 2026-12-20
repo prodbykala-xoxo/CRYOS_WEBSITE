@@ -587,9 +587,10 @@ button { font-family: inherit; }
 .photo-note--bottom-center { bottom: 0; left: 50%; transform: translateX(-50%); }
 
 .gallery-photo { cursor: pointer; }
-.gallery-photo img { transition: filter .2s var(--ease); }
-.gallery-photo:hover img { filter: brightness(1.06); }
+.gallery-photo img { transition: filter .2s var(--ease), transform .3s var(--ease); }
+.gallery-photo:hover img { filter: brightness(1.06); transform: scale(1.04); }
 .gallery-photo__trigger { position: absolute; inset: 0; z-index: 4; background: none; border: none; padding: 0; margin: 0; cursor: pointer; }
+.gallery-photo--bare { height: 100%; margin: 0; border: none; box-shadow: none; border-radius: 0; }
 
 /* Lightbox — enlarges one gallery photo (with its notes) in place over
    the page; never navigates away. */

@@ -68,8 +68,24 @@
   {% if event %}
     <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:32px;" class="cry-live-layout">
       {% if event.poster_image.value %}
-        <div class="shot cry-live-poster">
-          {{ event.poster_image.value | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high' }}
+        <div class="shot cry-live-poster" data-show-gallery>
+          <figure class="gallery-photo gallery-photo--bare">
+            {{ event.poster_image.value | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high' }}
+            <button type="button" class="gallery-photo__trigger" data-lightbox-open aria-label="View poster larger"></button>
+          </figure>
+
+          <div class="lightbox" data-lightbox>
+            <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+            </button>
+            <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Next photo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="lightbox__stage" data-lightbox-stage></div>
+          </div>
         </div>
       {% endif %}
 
