@@ -178,6 +178,72 @@
   });
 
   /* ---------------------------------------------------------------------
+     Show gallery lightbox — click a photo to view it enlarged in place,
+     with its notes carried over. Never navigates away.
+     ------------------------------------------------------------------- */
+  document.querySelectorAll("[data-show-gallery]").forEach(function (root) {
+    var photos = Array.prototype.slice.call(root.querySelectorAll(".gallery-photo"));
+    var box = root.querySelector("[data-lightbox]");
+    if (!photos.length || !box) return;
+
+    var stage = box.querySelector("[data-lightbox-stage]");
+    var closeBtn = box.querySelector("[data-lightbox-close]");
+    var prevBtn = box.querySelector("[data-lightbox-prev]");
+    var nextBtn = box.querySelector("[data-lightbox-next]");
+    var current = 0;
+    var lastTrigger = null;
+
+    if (photos.length <= 1) {
+      if (prevBtn) prevBtn.style.display = "none";
+      if (nextBtn) nextBtn.style.display = "none";
+    }
+
+    function render(i) {
+      current = (i + photos.length) % photos.length;
+      stage.innerHTML = "";
+      Array.prototype.forEach.call(photos[current].children, function (child) {
+        if (child.hasAttribute("data-lightbox-open")) return;
+        stage.appendChild(child.cloneNode(true));
+      });
+    }
+
+    function open(i, trigger) {
+      lastTrigger = trigger || null;
+      render(i);
+      box.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    }
+
+    function close() {
+      box.classList.remove("is-open");
+      document.body.style.overflow = "";
+      stage.innerHTML = "";
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    photos.forEach(function (photo, i) {
+      var trigger = photo.querySelector("[data-lightbox-open]");
+      if (trigger) trigger.addEventListener("click", function () { open(i, trigger); });
+    });
+
+    closeBtn.addEventListener("click", close);
+    if (prevBtn) prevBtn.addEventListener("click", function () { render(current - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { render(current + 1); });
+
+    box.addEventListener("click", function (e) {
+      if (e.target === box) close();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (!box.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") render(current - 1);
+      else if (e.key === "ArrowRight") render(current + 1);
+    });
+  });
+
+  /* ---------------------------------------------------------------------
      Boot sequence — first homepage visit only, session-gated
      ------------------------------------------------------------------- */
   var boot = document.querySelector("[data-boot-sequence]");
