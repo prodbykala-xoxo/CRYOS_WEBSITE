@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "live": {
+      "type": "live-page"
+    }
+  },
+  "order": ["live"]
+}

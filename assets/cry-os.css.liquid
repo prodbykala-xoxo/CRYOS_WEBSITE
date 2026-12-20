@@ -484,6 +484,10 @@ button { font-family: inherit; }
   .event-row__icon { position: static; transform: none; margin-bottom: 6px; }
 }
 
+/* Game-UI "unavailable" treatment — slight desaturation, not full greyscale.
+   Used for past/inactive content (history rows, a disabled ticket CTA). */
+.cry-muted { filter: grayscale(.55) brightness(.85); }
+
 /* -------------------------------------------------------------------------
    Product card — stays inside the CRY OS dark system (shot + flat mbox),
    large clean photography per the dropdead.world pattern but no separate

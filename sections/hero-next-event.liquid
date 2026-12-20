@@ -70,7 +70,7 @@
         </div>
         <div class="tour">{{ auto_event.tour_name.value }}</div>
         <div class="row">
-          <span class="k">DATE</span><span class="v">{{ auto_event.event_date.value | date: '%m.%d.%Y' }}</span>
+          <span class="k">DATE</span><span class="v">{{ auto_event.event_date.value | date: '%a %-d %B %Y' }}</span>
         </div>
         <div class="row">
           <span class="k">LOCATION</span><span class="v">{{ auto_event.city.value }} / {{ auto_event.country.value }}</span>

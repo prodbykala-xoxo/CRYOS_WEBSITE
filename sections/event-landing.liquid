@@ -19,7 +19,7 @@
       </div>
       <h1 style="font-family:var(--disp);font-size:clamp(28px,6vw,40px);color:var(--ink);text-shadow:2px 2px 0 #000;margin-bottom:4px;">{{ event.tour_name.value }}</h1>
       <div class="row">
-        <span class="k">DATE</span><span class="v">{{ event.event_date.value | date: '%m.%d.%Y' }}</span>
+        <span class="k">DATE</span><span class="v">{{ event.event_date.value | date: '%a %-d %B %Y' }}</span>
       </div>
       <div class="row">
         <span class="k">LOCATION</span><span class="v">{{ event.city.value }} / {{ event.country.value }}</span>

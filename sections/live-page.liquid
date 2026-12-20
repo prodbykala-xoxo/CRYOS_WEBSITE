@@ -1,0 +1,223 @@
+{% comment %}
+  The Live page (/pages/live) — one dedicated page for the current show.
+  Core facts (poster/date/venue/support/ticket URL) come from the same
+  "event" metaobject the homepage teaser reads, so there's still only one
+  place to enter them. Everything specific to this full page (ticket
+  stage, times/price, map, lottery how-to, past shows) lives in this
+  section's own settings/blocks below.
+{% endcomment %}
+{% liquid
+  assign event = section.settings.event
+  assign stage = section.settings.ticket_stage | default: 'lottery_open'
+
+  assign cta_label = 'GET TICKETS'
+  assign cta_active = true
+  assign cta_status_class = 'ok'
+  case stage
+    when 'lottery_open'
+      assign cta_label = 'ENTER TICKET LOTTERY'
+      assign cta_active = true
+      assign cta_status_class = 'ok'
+    when 'waiting_general'
+      assign cta_label = 'GENERAL SALE COMING SOON'
+      assign cta_active = false
+      assign cta_status_class = 'pending'
+    when 'on_sale'
+      assign cta_label = 'GET TICKETS'
+      assign cta_active = true
+      assign cta_status_class = 'ok'
+    when 'sold_out'
+      assign cta_label = 'SOLD OUT'
+      assign cta_active = false
+      assign cta_status_class = 'err'
+    when 'past_show'
+      assign cta_label = 'THIS SHOW HAS PASSED'
+      assign cta_active = false
+      assign cta_status_class = 'err'
+  endcase
+
+  if event
+    assign map_query = event.venue.value | append: ', ' | append: event.city.value
+    assign map_href = section.settings.map_url | default: nil
+    if map_href == blank
+      assign map_href = 'https://www.google.com/maps/search/?api=1&query=' | append: map_query | url_encode
+    endif
+
+    assign start_parts = section.settings.start_time | split: ':'
+    assign cal_date = event.event_date.value | date: '%Y%m%d'
+    assign cal_start_hm = '0000'
+    assign cal_end_hm = '0000'
+    if start_parts.size == 2
+      assign start_hour = start_parts[0] | times: 1
+      assign start_minute = start_parts[1] | times: 1
+      assign end_hour = start_hour | plus: 3
+      if end_hour >= 24
+        assign end_hour = end_hour | minus: 24
+      endif
+      assign cal_start_hm = start_hour | prepend: '00' | slice: -2, 2 | append: start_parts[1]
+      assign cal_end_hm = end_hour | prepend: '00' | slice: -2, 2 | append: start_parts[1]
+    endif
+    assign cal_details = event.tour_name.value | append: ' — ' | append: event.venue.value | url_encode
+    assign cal_text = event.tour_name.value | url_encode
+    assign cal_location = map_query | url_encode
+    assign cal_href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' | append: cal_text | append: '&dates=' | append: cal_date | append: 'T' | append: cal_start_hm | append: '00/' | append: cal_date | append: 'T' | append: cal_end_hm | append: '00&details=' | append: cal_details | append: '&location=' | append: cal_location | append: '&ctz=Asia/Tokyo'
+  endif
+%}
+
+<div class="cry-container" style="padding-block:48px;max-width:860px;">
+  {% if event %}
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:start;" class="cry-live-layout">
+      {% if event.poster_image.value %}
+        <div class="shot" style="aspect-ratio:3/4;">
+          {{ event.poster_image.value | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high' }}
+        </div>
+      {% endif %}
+
+      <div class="mbox">
+        <div class="mtitle">
+          RE:UNION <span class="jp-gloss">再会</span>
+          <span class="meta">{{ event.status_label.value | default: 'FIRST SOLO SHOW' }}</span>
+        </div>
+        <div class="tour">{{ event.tour_name.value }}</div>
+
+        <div class="row">
+          <span class="k">DATE</span><span class="v">{{ event.event_date.value | date: '%a %-d %B %Y' }}</span>
+        </div>
+        {% if section.settings.doors_time != blank or section.settings.start_time != blank %}
+          <div class="row">
+            <span class="k">DOORS / SHOW</span><span class="v">{{ section.settings.doors_time }} / {{ section.settings.start_time }}</span>
+          </div>
+        {% endif %}
+        <div class="row">
+          <span class="k">VENUE</span><span class="v">{{ event.venue.value }}</span>
+        </div>
+        <div class="row">
+          <span class="k">LOCATION</span><span class="v">{{ event.city.value }}{% if event.country.value != blank %} / {{ event.country.value }}{% endif %}</span>
+        </div>
+        {% if section.settings.price_advance != blank or section.settings.price_door != blank %}
+          <div class="row" style="border-bottom:none;">
+            <span class="k">PRICE</span>
+            <span class="v">
+              {% if section.settings.price_advance != blank %}{{ section.settings.price_advance }} adv.{% endif %}
+              {% if section.settings.price_door != blank %} / {{ section.settings.price_door }} door{% endif %}
+              {% if section.settings.price_note != blank %}<span style="color:var(--ink-faint);"> — {{ section.settings.price_note }}</span>{% endif %}
+            </span>
+          </div>
+        {% endif %}
+
+        <div style="margin-top:16px;">
+          {% if cta_active and event.ticket_url.value != blank %}
+            <a href="{{ event.ticket_url.value }}" class="btn solid" target="_blank" rel="noopener" style="width:100%;">{{ cta_label }}</a>
+          {% else %}
+            <div class="btn cry-muted" aria-disabled="true" style="width:100%;pointer-events:none;opacity:.6;">{{ cta_label }}</div>
+          {% endif %}
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+          <a href="{{ map_href }}" class="btn" target="_blank" rel="noopener" style="flex:1 1 160px;">MAP</a>
+          {% if section.settings.start_time != blank %}
+            <a href="{{ cal_href }}" class="btn" target="_blank" rel="noopener" style="flex:1 1 160px;">ADD TO CALENDAR</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <p class="status pending">No event selected yet — pick one in this section's settings in the theme editor.</p>
+  {% endif %}
+
+  {% if section.settings.lottery_howto_en != blank or section.settings.lottery_howto_jp != blank %}
+    <div class="mbox flat" style="margin-top:32px;">
+      <div class="mtitle">HOW THE LOTTERY WORKS <span class="jp-gloss">抽選について</span></div>
+      {% if section.settings.lottery_howto_en != blank %}
+        <div class="article-body" style="font-size:14px;">{{ section.settings.lottery_howto_en }}</div>
+      {% endif %}
+      {% if section.settings.lottery_howto_jp != blank %}
+        <div class="article-body jp" style="font-size:14px;{% if section.settings.lottery_howto_en != blank %}margin-top:1.4em;border-top:1px solid var(--line);padding-top:1.4em;{% endif %}">{{ section.settings.lottery_howto_jp }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if section.blocks.size > 0 %}
+    <section class="cry-section">
+      <div class="cry-section__head">
+        <h2 class="cry-section__title" style="font-size:22px;">LIVE HISTORY</h2>
+        <span class="meta" style="font-family:var(--tel);font-size:14px;color:var(--ink-faint);">{{ section.blocks.size }} SHOWS</span>
+      </div>
+      <div class="cry-muted">
+        {% for block in section.blocks %}
+          <div class="event-row" {{ block.shopify_attributes }}>
+            <span class="event-row__id">{{ forloop.index | prepend: '00' | slice: -2, 2 }}</span>
+            <span class="event-row__date">{{ block.settings.date }}</span>
+            <span class="event-row__place">{{ block.settings.tour }}<span class="sub">{{ block.settings.venue }}</span></span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+
+<style>
+  @media (max-width: 768px) {
+    .cry-live-layout { grid-template-columns: 1fr !important; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Live page",
+  "settings": [
+    { "type": "metaobject", "id": "event", "metaobject_type": "event", "label": "Event" },
+    { "type": "text", "id": "doors_time", "label": "Doors time", "info": "e.g. 17:30" },
+    { "type": "text", "id": "start_time", "label": "Start time", "info": "e.g. 18:00 — also used for the Add to calendar link" },
+    { "type": "text", "id": "price_advance", "label": "Advance price", "info": "e.g. ¥4,800" },
+    { "type": "text", "id": "price_door", "label": "Door price", "info": "e.g. ¥5,800" },
+    { "type": "text", "id": "price_note", "label": "Price note", "default": "Tax included" },
+    {
+      "type": "select",
+      "id": "ticket_stage",
+      "label": "Ticket stage",
+      "options": [
+        { "value": "lottery_open", "label": "Lottery open" },
+        { "value": "waiting_general", "label": "Waiting for general sale" },
+        { "value": "on_sale", "label": "On sale" },
+        { "value": "sold_out", "label": "Sold out" },
+        { "value": "past_show", "label": "Past show" }
+      ],
+      "default": "lottery_open"
+    },
+    { "type": "url", "id": "map_url", "label": "Map link", "info": "Leave blank to auto-generate a Google Maps search from the venue/city." },
+    { "type": "richtext", "id": "lottery_howto_en", "label": "How the lottery works (EN)", "info": "Hidden on the page until filled in." },
+    { "type": "richtext", "id": "lottery_howto_jp", "label": "How the lottery works (JP)", "info": "Hidden on the page until filled in." }
+  ],
+  "blocks": [
+    {
+      "type": "past_show",
+      "name": "Past show",
+      "settings": [
+        { "type": "text", "id": "date", "label": "Date" },
+        { "type": "text", "id": "tour", "label": "Tour / event name" },
+        { "type": "text", "id": "venue", "label": "Venue" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Live page",
+      "blocks": [
+        { "type": "past_show", "settings": { "date": "2026.08.19", "tour": "LIGHT FADE tour", "venue": "東京 clubasia" } },
+        { "type": "past_show", "settings": { "date": "2026.07.30", "tour": "LIGHT FADE tour", "venue": "大阪 Yogibo HOLY MOUNTAIN" } },
+        { "type": "past_show", "settings": { "date": "2026.07.29", "tour": "LIGHT FADE tour", "venue": "名古屋 CLUB UPSET" } },
+        { "type": "past_show", "settings": { "date": "2026.05.14", "tour": "NEW HORIZON TOUR 2026", "venue": "Yogibo META VALLEY" } },
+        { "type": "past_show", "settings": { "date": "2026.02.22", "tour": "SEKAI//DIVIDE tour", "venue": "東京 Spotify O-West" } },
+        { "type": "past_show", "settings": { "date": "2026.02.13", "tour": "SEKAI//DIVIDE tour", "venue": "大阪 Yogibo META VALLEY" } },
+        { "type": "past_show", "settings": { "date": "2026.02.11", "tour": "SEKAI//DIVIDE tour", "venue": "名古屋 JAMMIN'" } },
+        { "type": "past_show", "settings": { "date": "2025.10.13", "tour": "the 冠 pre. 大冠祭 2025", "venue": "川崎 CLUB CITTA'" } },
+        { "type": "past_show", "settings": { "date": "2025.10", "tour": "INMUFE 2025", "venue": "Incheon, Korea" } },
+        { "type": "past_show", "settings": { "date": "2025.08", "tour": "NEW HORIZON FEST 2025", "venue": "幕張メッセ Makuhari Messe" } },
+        { "type": "past_show", "settings": { "date": "2025.05.10", "tour": "花冷え。pre. 春の大解放祭 2025", "venue": "KT Zepp Yokohama" } },
+        { "type": "past_show", "settings": { "date": "2025.02.04–06", "tour": "Master BLAST Tour", "venue": "duo MUSIC EXCHANGE" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
