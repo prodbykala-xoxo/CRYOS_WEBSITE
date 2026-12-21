@@ -661,6 +661,19 @@ button { font-family: inherit; }
 }
 
 /* -------------------------------------------------------------------------
+   News card (blog listing)
+   ------------------------------------------------------------------------- */
+
+.news-card { display: flex; flex-direction: column; color: inherit; }
+.news-card__media { aspect-ratio: 16/9; margin-bottom: 12px; }
+.news-card__media img { transition: transform .3s var(--ease); }
+.news-card:hover .news-card__media img,
+.news-card:focus-visible .news-card__media img { transform: scale(1.04); }
+.news-card__date { font-family: var(--tel); font-size: 13px; color: var(--ink-faint); letter-spacing: .08em; }
+.news-card__title { font-family: var(--disp); font-size: 18px; color: var(--ink); margin-top: 4px; text-shadow: 1px 1px 0 #000; }
+.news-card__excerpt { font-family: var(--ui); font-size: 14px; color: var(--ink-dim); margin-top: 8px; line-height: 1.5; }
+
+/* -------------------------------------------------------------------------
    Shop toolbar — category row + filters/sort above the product grid
    ------------------------------------------------------------------------- */
 

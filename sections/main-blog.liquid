@@ -1,0 +1,52 @@
+{% comment %}
+  Blog listing (e.g. /blogs/news). One card per article, newest first
+  (Shopify orders blog.articles by published date automatically).
+{% endcomment %}
+
+<div class="cry-container" style="padding-block:48px;max-width:1100px;">
+  <div class="mtitle">
+    {{ blog.title | upcase }}
+    <span class="meta">{{ blog.articles_count }} POSTS</span>
+  </div>
+
+  {% if blog.articles.size > 0 %}
+    <div class="cry-grid cry-grid--3" style="margin-top:28px;">
+      {% paginate blog.articles by 12 %}
+        {% for article in blog.articles %}
+          {% liquid
+            assign excerpt_text = article.excerpt | strip_html
+            if excerpt_text == blank
+              assign excerpt_text = article.content | strip_html | truncatewords: 20
+            endif
+          %}
+          <a href="{{ article.url }}" class="news-card">
+            {% if article.image %}
+              <div class="shot news-card__media">
+                {{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: article.image.alt }}
+              </div>
+            {% endif %}
+            <div class="news-card__date">{{ article.published_at | date: '%a %-d %B %Y' }}</div>
+            <div class="news-card__title">{{ article.title }}</div>
+            {% if excerpt_text != blank %}
+              <div class="news-card__excerpt">{{ excerpt_text }}</div>
+            {% endif %}
+          </a>
+        {% endfor %}
+
+        {% if paginate.pages > 1 %}
+          <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:center;margin-top:24px;">
+            {% if paginate.previous %}<a href="{{ paginate.previous.url }}" class="btn">PREV</a>{% endif %}
+            <span class="k" style="align-self:center;">PAGE {{ paginate.current_page }} / {{ paginate.pages }}</span>
+            {% if paginate.next %}<a href="{{ paginate.next.url }}" class="btn">NEXT</a>{% endif %}
+          </div>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  {% else %}
+    <p class="status pending" style="margin-top:28px;">No news posts yet — add Articles to this blog in the theme admin.</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

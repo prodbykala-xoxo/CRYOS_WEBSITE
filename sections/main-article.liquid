@@ -1,0 +1,24 @@
+{% comment %}
+  Single news post (e.g. /blogs/news/some-post).
+{% endcomment %}
+
+<div class="cry-container" style="padding-block:48px;max-width:760px;">
+  <a href="{{ blog.url }}" class="btn" style="margin-bottom:24px;display:inline-block;">&larr; NEWS</a>
+
+  <div class="mtitle">{{ article.title | upcase }}</div>
+  <div class="meta" style="margin-top:6px;">{{ article.published_at | date: '%a %-d %B %Y' }}</div>
+
+  {% if article.image %}
+    <div class="shot" style="margin:24px 0;aspect-ratio:16/9;">
+      {{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', alt: article.image.alt }}
+    </div>
+  {% endif %}
+
+  <div class="article-body">
+    {{ article.content }}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}
