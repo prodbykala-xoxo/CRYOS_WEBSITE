@@ -1,55 +1,55 @@
 <footer class="cry-footer">
-  <div class="cry-container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;">
-    <div style="flex:1 1 220px;">
+  <div class="cry-container cry-footer__top">
+    <div class="cry-footer__brand">
       <img src="{{ 'logo-kala-white.png' | asset_url }}" alt="{{ settings.artist_name }}" width="63" height="47" style="height:30px;width:auto;opacity:.85;">
       <p style="margin-top:12px;max-width:32em;">{{ section.settings.tagline }}</p>
     </div>
 
-    <nav aria-label="Footer" class="cry-footer__col">
-      <a href="{{ routes.all_products_collection_url }}">Shop</a>
-      <a href="{{ pages.live.url | default: '/pages/live' }}">Live</a>
-      <a href="{{ blogs.news.url | default: '/blogs/news' }}">News</a>
-      <a href="{{ pages.epk.url | default: '/pages/epk' }}">EPK</a>
-    </nav>
-
-    {% liquid
-      assign has_social = false
-      if section.settings.instagram_url != blank or section.settings.tiktok_url != blank or section.settings.x_url != blank or section.settings.youtube_url != blank or section.settings.twitch_url != blank or section.settings.spotify_url != blank or section.settings.discord_url != blank
-        assign has_social = true
-      endif
-    %}
-    {% if has_social %}
-      <nav aria-label="Social" class="cry-footer__col">
-        {% if section.settings.instagram_url != blank %}<a href="{{ section.settings.instagram_url }}">Instagram</a>{% endif %}
-        {% if section.settings.tiktok_url != blank %}<a href="{{ section.settings.tiktok_url }}">TikTok</a>{% endif %}
-        {% if section.settings.x_url != blank %}<a href="{{ section.settings.x_url }}">X</a>{% endif %}
-        {% if section.settings.youtube_url != blank %}<a href="{{ section.settings.youtube_url }}">YouTube</a>{% endif %}
-        {% if section.settings.twitch_url != blank %}<a href="{{ section.settings.twitch_url }}">Twitch</a>{% endif %}
-        {% if section.settings.spotify_url != blank %}<a href="{{ section.settings.spotify_url }}">Spotify</a>{% endif %}
-        {% if section.settings.discord_url != blank %}<a href="{{ section.settings.discord_url }}">Discord</a>{% endif %}
+    <div class="cry-footer__nav-grid">
+      <nav aria-label="Footer" class="cry-footer__col">
+        <div class="cry-footer__heading">NAVIGATE</div>
+        <a href="{{ routes.all_products_collection_url }}">Shop</a>
+        <a href="{{ pages.live.url | default: '/pages/live' }}">Live</a>
+        <a href="{{ blogs.news.url | default: '/blogs/news' }}">News</a>
+        <a href="{{ pages.epk.url | default: '/pages/epk' }}">EPK</a>
       </nav>
-    {% endif %}
 
-    {% if section.settings.sacra_music_url != blank %}
-      <nav aria-label="Label" class="cry-footer__col">
-        <a href="{{ section.settings.sacra_music_url }}">SACRA MUSIC</a>
-      </nav>
-    {% endif %}
+      {% liquid
+        assign has_social = false
+        if section.settings.instagram_url != blank or section.settings.tiktok_url != blank or section.settings.x_url != blank or section.settings.youtube_url != blank or section.settings.twitch_url != blank or section.settings.spotify_url != blank or section.settings.discord_url != blank or section.settings.sacra_music_url != blank
+          assign has_social = true
+        endif
+      %}
+      {% if has_social %}
+        <nav aria-label="Social" class="cry-footer__col">
+          <div class="cry-footer__heading">CONNECT</div>
+          {% if section.settings.instagram_url != blank %}<a href="{{ section.settings.instagram_url }}">Instagram</a>{% endif %}
+          {% if section.settings.tiktok_url != blank %}<a href="{{ section.settings.tiktok_url }}">TikTok</a>{% endif %}
+          {% if section.settings.x_url != blank %}<a href="{{ section.settings.x_url }}">X</a>{% endif %}
+          {% if section.settings.youtube_url != blank %}<a href="{{ section.settings.youtube_url }}">YouTube</a>{% endif %}
+          {% if section.settings.twitch_url != blank %}<a href="{{ section.settings.twitch_url }}">Twitch</a>{% endif %}
+          {% if section.settings.spotify_url != blank %}<a href="{{ section.settings.spotify_url }}">Spotify</a>{% endif %}
+          {% if section.settings.discord_url != blank %}<a href="{{ section.settings.discord_url }}">Discord</a>{% endif %}
+          {% if section.settings.sacra_music_url != blank %}<a href="{{ section.settings.sacra_music_url }}">SACRA MUSIC</a>{% endif %}
+        </nav>
+      {% endif %}
 
-    {% liquid
-      assign has_legal = false
-      if shop.email != blank or shop.shipping_policy or shop.refund_policy or shop.privacy_policy
-        assign has_legal = true
-      endif
-    %}
-    {% if has_legal %}
-      <nav aria-label="Customer care" class="cry-footer__col">
-        {% if shop.email != blank %}<a href="mailto:{{ shop.email }}">Contact</a>{% endif %}
-        {% if shop.shipping_policy %}<a href="{{ shop.shipping_policy.url }}">Shipping</a>{% endif %}
-        {% if shop.refund_policy %}<a href="{{ shop.refund_policy.url }}">Returns</a>{% endif %}
-        {% if shop.privacy_policy %}<a href="{{ shop.privacy_policy.url }}">Privacy</a>{% endif %}
-      </nav>
-    {% endif %}
+      {% liquid
+        assign has_legal = false
+        if shop.email != blank or shop.shipping_policy or shop.refund_policy or shop.privacy_policy
+          assign has_legal = true
+        endif
+      %}
+      {% if has_legal %}
+        <nav aria-label="Customer care" class="cry-footer__col">
+          <div class="cry-footer__heading">SUPPORT</div>
+          {% if shop.email != blank %}<a href="mailto:{{ shop.email }}">Contact</a>{% endif %}
+          {% if shop.shipping_policy %}<a href="{{ shop.shipping_policy.url }}">Shipping</a>{% endif %}
+          {% if shop.refund_policy %}<a href="{{ shop.refund_policy.url }}">Returns</a>{% endif %}
+          {% if shop.privacy_policy %}<a href="{{ shop.privacy_policy.url }}">Privacy</a>{% endif %}
+        </nav>
+      {% endif %}
+    </div>
   </div>
 
   {% if section.settings.seller_info != blank %}
