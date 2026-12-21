@@ -24,12 +24,7 @@
     <div class="cry-bar__left">
       <span class="dot" aria-hidden="true"></span>
       {% if settings.top_bar_message != blank %}
-        <div class="cry-bar__ticker">
-          <div class="cry-bar__ticker-track">
-            <a href="{{ settings.top_bar_link | default: '/pages/live' }}">{{ settings.top_bar_message }}</a>
-            <a href="{{ settings.top_bar_link | default: '/pages/live' }}" aria-hidden="true" tabindex="-1">{{ settings.top_bar_message }}</a>
-          </div>
-        </div>
+        <a href="{{ settings.top_bar_link | default: '/pages/live' }}">{{ settings.top_bar_message }}</a>
       {% endif %}
     </div>
     <div class="cry-bar__right">
