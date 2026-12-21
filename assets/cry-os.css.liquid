@@ -153,6 +153,10 @@ button { font-family: inherit; }
 .cry-bar__left, .cry-bar__right { display: flex; align-items: center; gap: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cry-bar__left a, .cry-bar__right a { color: inherit; }
 .cry-bar__left a:hover { color: var(--sig-hot); }
+.cry-bar__ticker { overflow: hidden; max-width: 50vw; }
+.cry-bar__ticker-track { display: flex; gap: 48px; width: max-content; animation: cry-ticker-scroll 42s linear infinite; }
+.cry-bar--top:hover .cry-bar__ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .cry-bar__ticker-track { animation: none; } }
 @media (max-width: 640px) {
   .cry-bar { letter-spacing: .08em; padding-inline: 12px; }
   .cry-bar__right { display: none; }
