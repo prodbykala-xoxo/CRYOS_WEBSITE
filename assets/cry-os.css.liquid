@@ -138,24 +138,31 @@ button { font-family: inherit; }
 @keyframes cry-pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
 
-.cry-bar {
-  position: fixed; inset-inline: 0; height: var(--bar-h); z-index: 70;
-  display: flex; align-items: center; justify-content: space-between;
-  padding-inline: 20px;
+/* Top ticker — full-width, infinite-loop scrolling bar (edit its lines
+   as blocks in the theme editor). Duplicate content + translateX(-50%)
+   loop, same technique as .cry-ticker below. */
+.cry-ticker-bar {
+  position: fixed; inset-inline: 0; top: 0; height: var(--bar-h); z-index: 70;
+  overflow: hidden;
   background: #05070a;
-  font-family: var(--tel);
-  font-size: 14px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center;
 }
-.cry-bar--top { top: 0; border-bottom: 1px solid var(--line); }
-.cry-bar__left, .cry-bar__right { display: flex; align-items: center; gap: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cry-bar__left a, .cry-bar__right a { color: inherit; }
-.cry-bar__left a:hover { color: var(--sig-hot); }
+.cry-ticker-bar__track {
+  display: flex; width: max-content;
+  animation: cry-ticker-scroll 42s linear infinite;
+}
+.cry-ticker-bar:hover .cry-ticker-bar__track { animation-play-state: paused; }
+.cry-ticker-bar__group { display: flex; align-items: center; gap: 28px; white-space: nowrap; }
+.cry-ticker-bar__item {
+  font-family: var(--tel); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim);
+}
+a.cry-ticker-bar__item:hover { color: var(--sig-hot); }
+.cry-ticker-bar__sep { display: flex; align-items: center; flex-shrink: 0; }
+.cry-ticker-bar__sep img { display: block; width: 18px; height: 18px; object-fit: contain; opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .cry-ticker-bar__track { animation: none; } }
 @media (max-width: 640px) {
-  .cry-bar { letter-spacing: .08em; padding-inline: 12px; }
-  .cry-bar__right { display: none; }
+  .cry-ticker-bar__item { letter-spacing: .08em; }
 }
 
 /* -------------------------------------------------------------------------

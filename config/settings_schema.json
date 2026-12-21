@@ -22,22 +22,5 @@
         "default": "KALA"
       }
     ]
-  },
-  {
-    "name": "Top bar",
-    "settings": [
-      {
-        "type": "text",
-        "id": "top_bar_message",
-        "label": "Message",
-        "default": "RE:UNION \u00b7 2027.03.07 TOKYO \u00b7 TICKET LOTTERY CLOSES JAN 11"
-      },
-      {
-        "type": "url",
-        "id": "top_bar_link",
-        "label": "Message link",
-        "info": "Defaults to /pages/live when left blank."
-      }
-    ]
   }
 ]

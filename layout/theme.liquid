@@ -20,18 +20,7 @@
   <div class="cry-sigil" aria-hidden="true"></div>
   <div class="vig" aria-hidden="true"></div>
 
-  <div class="cry-bar cry-bar--top">
-    <div class="cry-bar__left">
-      <span class="dot" aria-hidden="true"></span>
-      {% if settings.top_bar_message != blank %}
-        <a href="{{ settings.top_bar_link | default: '/pages/live' }}">{{ settings.top_bar_message }}</a>
-      {% endif %}
-    </div>
-    <div class="cry-bar__right">
-      <span>{{ settings.artist_name | upcase }}</span>
-      <span>{{ 'now' | date: "%Y.%m.%d %H:%M" }}</span>
-    </div>
-  </div>
+  {% section 'top-ticker' %}
 
   {% section 'header' %}
 
