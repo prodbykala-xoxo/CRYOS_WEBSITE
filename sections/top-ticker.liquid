@@ -1,8 +1,8 @@
 {% comment %}
   Full-width scrolling ticker across the very top of every page.
   Add "Line" blocks in the theme editor — each can optionally link
-  somewhere. Lines repeat in an infinite loop, separated by the CRY
-  mark.
+  somewhere. Lines repeat in an infinite loop, separated by the small
+  pulsing status dot.
 {% endcomment %}
 
 <div class="cry-ticker-bar">
@@ -15,9 +15,7 @@
           {% else %}
             <span class="cry-ticker-bar__item" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
           {% endif %}
-          <span class="cry-ticker-bar__sep" aria-hidden="true">
-            <img src="{{ 'logo-square-white.png' | asset_url }}" alt="" width="18" height="18" loading="eager">
-          </span>
+          <span class="cry-ticker-bar__sep" aria-hidden="true"><span class="dot"></span></span>
         {% endif %}
       {% endfor %}
     </div>
@@ -29,9 +27,7 @@
           {% else %}
             <span class="cry-ticker-bar__item">{{ block.settings.text }}</span>
           {% endif %}
-          <span class="cry-ticker-bar__sep">
-            <img src="{{ 'logo-square-white.png' | asset_url }}" alt="" width="18" height="18" loading="eager">
-          </span>
+          <span class="cry-ticker-bar__sep"><span class="dot"></span></span>
         {% endif %}
       {% endfor %}
     </div>

@@ -149,7 +149,7 @@ button { font-family: inherit; }
   display: flex; align-items: center;
 }
 .cry-ticker-bar__track {
-  display: flex; width: max-content;
+  display: flex; align-items: center; gap: 28px; width: max-content;
   animation: cry-ticker-scroll 42s linear infinite;
 }
 .cry-ticker-bar:hover .cry-ticker-bar__track { animation-play-state: paused; }
@@ -159,7 +159,6 @@ button { font-family: inherit; }
 }
 a.cry-ticker-bar__item:hover { color: var(--sig-hot); }
 .cry-ticker-bar__sep { display: flex; align-items: center; flex-shrink: 0; }
-.cry-ticker-bar__sep img { display: block; width: 18px; height: 18px; object-fit: contain; opacity: .55; }
 @media (prefers-reduced-motion: reduce) { .cry-ticker-bar__track { animation: none; } }
 @media (max-width: 640px) {
   .cry-ticker-bar__item { letter-spacing: .08em; }
