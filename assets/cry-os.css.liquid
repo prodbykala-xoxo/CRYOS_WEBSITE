@@ -661,6 +661,44 @@ button { font-family: inherit; }
 }
 
 /* -------------------------------------------------------------------------
+   Shop toolbar — category row + filters/sort above the product grid
+   ------------------------------------------------------------------------- */
+
+.shop-categories {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px;
+}
+.shop-categories a {
+  font-family: var(--tel); font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  padding: .55em 1em; border: 1px solid var(--edge); border-radius: 999px; color: var(--ink-dim);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.shop-categories a:hover { border-color: var(--sig-hot); color: var(--sig-hot); }
+.shop-categories a[aria-current="page"] { border-color: var(--sig-hot); color: var(--sig-hot); background: rgba(191,224,221,.08); }
+
+.shop-filters {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px;
+  padding: 16px 0 24px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.shop-filters__sort { display: flex; flex-direction: column; gap: 6px; }
+.shop-filters select {
+  font-family: var(--tel); font-size: 13px; letter-spacing: .06em; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 4px; padding: .5em .7em;
+}
+.filter-group { display: flex; flex-direction: column; gap: 6px; }
+.filter-group__label { font-family: var(--tel); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); }
+.filter-group__price { display: flex; align-items: center; gap: 8px; }
+.filter-group__price input {
+  width: 5em; font-family: var(--tel); font-size: 13px; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 4px; padding: .4em .5em;
+}
+.filter-check { display: flex; align-items: center; gap: 6px; font-family: var(--ui); font-size: 14px; color: var(--ink-dim); cursor: pointer; }
+.filter-check input { accent-color: var(--sig-hot); }
+.filter-check--empty { opacity: .4; }
+@media (max-width: 640px) {
+  .shop-filters { flex-direction: column; gap: 16px; }
+}
+
+/* -------------------------------------------------------------------------
    Product card — stays inside the CRY OS dark system (shot + flat mbox),
    large clean photography per the dropdead.world pattern but no separate
    light "shop mode": restraint/no-new-hues rules still apply while shopping.
@@ -673,6 +711,8 @@ button { font-family: inherit; }
   padding: .35em .7em; border: 1px solid var(--amber); color: var(--amber); background: rgba(8,9,11,.75);
 }
 .product-card__tag.sold-out { border-color: var(--ink-faint); color: var(--ink-faint); }
+.product-card__tag.low-stock { border-color: var(--amber); color: var(--amber); }
+.product-card__tag.new { border-color: var(--live); color: var(--live); }
 .product-card__media {
   aspect-ratio: 4/5;
   flex-shrink: 0;
@@ -684,6 +724,13 @@ button { font-family: inherit; }
 .product-card__media img { transition: transform .3s var(--ease); }
 .product-card__media:hover img,
 .product-card__media:focus-visible img { transform: scale(1.04); }
+/* Second-photo hover: both images stack and crossfade together */
+.product-card__media-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.product-card__media-img--secondary { opacity: 0; }
+.product-card__media:hover .product-card__media-img--primary,
+.product-card__media:focus-visible .product-card__media-img--primary { opacity: 0; }
+.product-card__media:hover .product-card__media-img--secondary,
+.product-card__media:focus-visible .product-card__media-img--secondary { opacity: 1; }
 .product-card__info {
   margin-top: 10px; padding: 12px 14px;
   background: var(--panel);

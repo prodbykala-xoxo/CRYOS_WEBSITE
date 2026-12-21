@@ -2,19 +2,52 @@
   Renders a product card in the CRY OS commerce style.
   Usage: {% render 'product-card', product: product, index: forloop.index %}
 {% endcomment %}
+{% liquid
+  assign total_inventory = 0
+  assign any_tracked = false
+  for variant in product.variants
+    if variant.inventory_management == 'shopify'
+      assign any_tracked = true
+      assign total_inventory = total_inventory | plus: variant.inventory_quantity
+    endif
+  endfor
+  assign low_stock_threshold = 5
+  assign is_low_stock = false
+  if product.available and any_tracked and total_inventory > 0 and total_inventory <= low_stock_threshold
+    assign is_low_stock = true
+  endif
+
+  assign tag_label = nil
+  assign tag_class = ''
+  if product.available == false
+    assign tag_label = 'SOLD OUT'
+    assign tag_class = 'sold-out'
+  elsif product.tags contains 'pre-order'
+    assign tag_label = 'PRE-ORDER'
+  elsif is_low_stock
+    assign tag_label = 'LOW STOCK'
+    assign tag_class = 'low-stock'
+  elsif product.tags contains 'new'
+    assign tag_label = 'NEW'
+    assign tag_class = 'new'
+  endif
+
+  assign card_sku = product.selected_or_first_available_variant.sku
+%}
 
 <div class="product-card">
-  {% if product.available == false %}
-    <span class="product-card__tag sold-out">SOLD OUT</span>
-  {% elsif product.tags contains 'pre-order' %}
-    <span class="product-card__tag">PRE-ORDER</span>
+  {% if tag_label %}
+    <span class="product-card__tag {{ tag_class }}">{{ tag_label }}</span>
   {% endif %}
 
   <a href="{{ product.url }}" class="shot product-card__media">
-    {% if product.featured_image %}
+    {% if product.images.size > 1 %}
+      <img class="product-card__media-img product-card__media-img--primary" src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | escape }}" loading="lazy">
+      <img class="product-card__media-img product-card__media-img--secondary" src="{{ product.images[1] | image_url: width: 800 }}" alt="" loading="lazy">
+    {% elsif product.featured_image %}
       {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', alt: product.featured_image.alt }}
     {% endif %}
-    <figcaption>PRODUCT_{{ index | default: 1 | prepend: '00' | slice: -3, 3 }}</figcaption>
+    <figcaption>{% if card_sku != blank %}{{ card_sku | upcase }}{% else %}PRODUCT_{{ product.id | modulo: 1000 | prepend: '000' | slice: -3, 3 }}{% endif %}</figcaption>
   </a>
 
   <div class="product-card__info">

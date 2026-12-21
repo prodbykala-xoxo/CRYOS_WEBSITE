@@ -1,8 +1,72 @@
+{% liquid
+  assign any_filter_active = false
+  for filter in collection.filters
+    for value in filter.values
+      if value.active
+        assign any_filter_active = true
+      endif
+    endfor
+  endfor
+%}
+
 <div class="cry-container" style="padding-block:48px;">
   <div class="mtitle">
     {{ collection.title | upcase }}
     <span class="meta">{{ collection.products_count }} ITEMS</span>
   </div>
+
+  {% if section.settings.category_collections.size > 0 %}
+    <nav class="shop-categories" aria-label="Shop categories">
+      <a href="{{ routes.all_products_collection_url }}" {% if collection.handle == 'all' or collection.handle == blank %}aria-current="page"{% endif %}>ALL</a>
+      {% for cat in section.settings.category_collections %}
+        <a href="{{ cat.url }}" {% if collection.handle == cat.handle %}aria-current="page"{% endif %}>{{ cat.title | upcase }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% if collection.filters.size > 0 %}
+    <form id="FacetFiltersForm" class="shop-filters" action="{{ collection.url }}" method="get">
+      <div class="shop-filters__sort">
+        <label for="SortBy" class="filter-group__label">SORT</label>
+        <select name="sort_by" id="SortBy" onchange="document.getElementById('FacetFiltersForm').submit()">
+          {% for option in collection.sort_options %}
+            <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name | upcase }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      {% for filter in collection.filters %}
+        {% if filter.values.size > 0 %}
+          <div class="filter-group">
+            <div class="filter-group__label">{{ filter.label | upcase }}</div>
+            {% if filter.type == 'price_range' %}
+              <div class="filter-group__price">
+                <input type="number" name="{{ filter.min_value.param_name }}" placeholder="{{ filter.range_min | money_without_currency }}" value="{{ filter.min_value.value }}" min="0">
+                <span>&ndash;</span>
+                <input type="number" name="{{ filter.max_value.param_name }}" placeholder="{{ filter.range_max | money_without_currency }}" value="{{ filter.max_value.value }}" min="0">
+              </div>
+            {% else %}
+              {% for value in filter.values %}
+                <label class="filter-check {% if value.count == 0 and value.active == false %}filter-check--empty{% endif %}">
+                  <input
+                    type="checkbox"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value }}"
+                    {% if value.active %}checked{% endif %}
+                    onchange="document.getElementById('FacetFiltersForm').submit()"
+                  >
+                  <span>{{ value.label }} ({{ value.count }})</span>
+                </label>
+              {% endfor %}
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      <noscript><button type="submit" class="btn">APPLY</button></noscript>
+      {% if any_filter_active %}<a href="{{ collection.url }}" class="btn">CLEAR</a>{% endif %}
+    </form>
+  {% endif %}
 
   <div class="cry-grid cry-grid--4">
     {% paginate collection.products by 24 %}
@@ -22,5 +86,16 @@
 </div>
 
 {% schema %}
-{ "name": "Main collection", "settings": [] }
+{
+  "name": "Main collection",
+  "settings": [
+    {
+      "type": "collection_list",
+      "id": "category_collections",
+      "label": "Category row",
+      "limit": 8,
+      "info": "Pick collections to show as a quick-browse row above the grid (an \"ALL\" link is added automatically). Leave empty to hide this row. Filters/sort come from your store's Settings → Search & discovery filter setup."
+    }
+  ]
+}
 {% endschema %}
