@@ -12,7 +12,6 @@
     {%- when 'image' -%}
       , type: 'image', src: {{ block.settings.image | image_url: width: 1600 | json }}, fit: 'cover'
       {%- if block.settings.caption != blank %}, caption: {{ block.settings.caption | json }}{% endif %}
-      , fx: { scan: true, vign: true, noise: true, intensity: 4 }
     {%- when 'video' -%}
       , type: 'video', src: {{ block.settings.file_url | json }}
       , fx: { chroma: true, grade: true, scan: true, noise: true, vign: true, track: true, stamp: true, intensity: 5 }
