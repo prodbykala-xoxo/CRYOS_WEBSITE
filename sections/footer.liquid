@@ -58,8 +58,13 @@
     </div>
   {% endif %}
 
-  <div class="cry-container" style="margin-top:32px;opacity:.6;">
-    &copy; {{ 'now' | date: '%Y' }} {{ settings.artist_name }}. All rights reserved.
+  <div class="cry-container cry-footer__bottom" style="margin-top:32px;opacity:.6;">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.artist_name }}. All rights reserved.</span>
+    {% if section.settings.secret_url != blank %}
+      <a href="{{ section.settings.secret_url }}" class="cry-footer__mark" aria-label="{{ settings.artist_name }}">
+        <img src="{{ 'logo-square-white.png' | asset_url }}" alt="" width="14" height="14" loading="lazy">
+      </a>
+    {% endif %}
   </div>
 </footer>
 
@@ -76,6 +81,7 @@
     { "type": "url", "id": "spotify_url", "label": "Spotify URL" },
     { "type": "url", "id": "discord_url", "label": "Discord URL" },
     { "type": "url", "id": "sacra_music_url", "label": "SACRA MUSIC URL", "info": "Link to the official SACRA MUSIC site. Hidden until filled in." },
+    { "type": "url", "id": "secret_url", "label": "Secret mark link", "info": "A small, otherwise-unlabeled mark next to the copyright line, hidden until this is filled in. Deliberately kept out of the codebase \u2014 paste the destination here, in the editor, not in chat." },
     {
       "type": "richtext",
       "id": "seller_info",
