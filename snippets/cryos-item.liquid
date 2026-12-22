@@ -33,4 +33,6 @@
       , type: 'page', src: {{ block.settings.file_url | json }}
   {%- endcase -%}
   {%- if block.settings.reveal_word != blank %}, reveal: { word: {{ block.settings.reveal_word | strip | downcase | json }} }{% endif %}
+  {%- if block.settings.pos_x != blank %}, x: {{ block.settings.pos_x }}{% endif %}
+  {%- if block.settings.pos_y != blank %}, y: {{ block.settings.pos_y }}{% endif %}
 }
