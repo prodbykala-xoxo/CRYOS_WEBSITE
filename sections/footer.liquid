@@ -1,8 +1,8 @@
 <footer class="cry-footer">
   <div class="cry-container cry-footer__top">
     <div class="cry-footer__brand">
-      <img src="{{ 'logo-kala-white.png' | asset_url }}" alt="{{ settings.artist_name }}" width="63" height="47" style="height:30px;width:auto;opacity:.85;">
-      <p style="margin-top:12px;max-width:32em;">{{ section.settings.tagline }}</p>
+      <img src="{{ 'logo-kala-white.png' | asset_url }}" alt="{{ settings.artist_name }}" width="63" height="47" class="cry-footer__logo-img">
+      <p class="cry-footer__tagline">{{ section.settings.tagline }}</p>
     </div>
 
     <div class="cry-footer__nav-grid">
@@ -53,12 +53,12 @@
   </div>
 
   {% if section.settings.seller_info != blank %}
-    <div class="cry-container" style="margin-top:24px;max-width:48em;">
+    <div class="cry-container cry-footer__seller">
       {{ section.settings.seller_info }}
     </div>
   {% endif %}
 
-  <div class="cry-container cry-footer__bottom" style="margin-top:32px;opacity:.6;">
+  <div class="cry-container cry-footer__bottom">
     <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.artist_name }}. All rights reserved.</span>
     {% if section.settings.secret_url != blank %}
       <a href="{{ section.settings.secret_url }}" class="cry-footer__mark" aria-label="{{ settings.artist_name }}">
