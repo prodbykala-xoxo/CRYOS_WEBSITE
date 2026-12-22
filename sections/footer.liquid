@@ -62,7 +62,7 @@
     <span>&copy; {{ 'now' | date: '%Y' }} {{ settings.artist_name }}. All rights reserved.</span>
     {% if section.settings.secret_url != blank %}
       <a href="{{ section.settings.secret_url }}" class="cry-footer__mark" aria-label="{{ settings.artist_name }}">
-        <img src="{{ 'logo-square-white.png' | asset_url }}" alt="" width="14" height="14" loading="lazy">
+        <img src="{{ 'logo-square-white.png' | asset_url }}" alt="" width="20" height="20" loading="lazy">
       </a>
     {% endif %}
   </div>
