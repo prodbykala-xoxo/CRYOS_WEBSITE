@@ -1,0 +1,8 @@
+LIGHT FADE  (lyrics placeholder)
+
+don't you let another light fade
+i know it hurts sometimes
+i know it makes you feel like crying
+
+-- this text is loaded from content/media/lyrics_demo.txt
+-- swap in your own .txt file, or put the words straight into content.js

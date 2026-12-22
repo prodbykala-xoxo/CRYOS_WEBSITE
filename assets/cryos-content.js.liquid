@@ -1,0 +1,105 @@
+{% comment %}
+  CRY OS — content manifest, ported from the public-build handoff.
+  Paths are rewritten to real Shopify asset URLs (asset_url), so no
+  basePath is needed at mount time — see sections/cryos-secret.liquid.
+
+  This is still the demo/placeholder content shipped in the handoff.
+  Swap it for real archive content whenever it's ready: replace the
+  files in /assets/ (keep the cryos-media-*/cryos-brand-* naming, or
+  update the asset_url calls below to match new filenames) and edit
+  the desktop items below the same way the HANDOFF.md describes.
+
+  The DO_NOT_OPEN folder's password is still the demo value
+  ("lightfade", stored as a hash). Replace passwordSha256 with your
+  own hash before this goes live for real — see HANDOFF.md §4 for how
+  to generate one (CRYOS.hash('yourword') in the browser console).
+{% endcomment %}
+window.CRYOS_CONTENT = {
+
+  settings: {
+    osName:  'CRY OS',
+    tagline: 'LIGHT FADE',
+    theme:   'ice',
+
+    wallpaper: { type: 'image', src: '{{ "cryos-brand-iceglow-wallpaper.jpg" | asset_url }}' },
+
+    logos: {
+      start:    '{{ "cryos-brand-alt-logo.png" | asset_url }}',
+      menu:     '{{ "cryos-brand-alt-logo.png" | asset_url }}',
+      wallmark: '{{ "cryos-brand-kala-logo.png" | asset_url }}',
+      boot:     '{{ "cryos-brand-lightfade-wordmark.png" | asset_url }}',
+      audioArt: '{{ "cryos-brand-kala-logo.png" | asset_url }}'
+    },
+
+    boot: {
+      enabled: true,
+      once: 'session',
+      lines: [
+        'CRY OS  v1.0   (alternate build 2002)',
+        'Copyright (c) LIGHT FADE — all feelings reserved', '',
+        'Detecting memory ............. 65536 KB OK',
+        'Initializing ice-glow display adapter ... OK',
+        'Mounting /dev/cry0 ........... OK',
+        'Loading emotional core ....... OK', '',
+        'Welcome.'
+      ]
+    },
+
+    crt: { scanlines: true, flicker: false, noise: false, toggle: true },
+    sounds: true,
+    swordCursor: true,
+    rememberIconPositions: true,
+    storageKey: 'v1',
+    welcome: 'Welcome to CRY OS — tap START',
+
+    startMenu: {
+      links: [],
+      run: true,
+      shutdown: true
+    },
+    exitUrl: '{{ routes.root_url }}'
+  },
+
+  apps: [],
+
+  desktop: [
+
+    { id: 'readme', type: 'text', name: 'README.txt',
+      look: { theme: 'classic', font: 'mono', fontSize: 16, wrap: true },
+      text: "hey — thanks for being here.\n\nthis computer belongs to KALA.\nlook around. some things are hidden.\n\n— KALA" },
+
+    { id: 'visual', type: 'video', name: 'LOCK_IN_VISUAL', src: '{{ "cryos-media-visual-loop-demo.mp4" | asset_url }}',
+      fx: { chroma: true, grade: true, scan: true, noise: true, vign: true, track: true, wobble: false, stamp: true, intensity: 5 } },
+
+    { id: 'photos', type: 'folder', name: 'photos', note: 'tokyo, 2026',
+      children: [
+        { id: 'tokyo-night', type: 'image', name: 'tokyo_night', src: '{{ "cryos-media-tokyo-night-placeholder.jpg" | asset_url }}',
+          caption: 'shibuya — the night before the show',
+          fx: { scan: true, vign: true, noise: true, intensity: 4 } },
+        { id: 'crowd', type: 'image', name: 'crowd', src: '{{ "cryos-media-crowd-placeholder.jpg" | asset_url }}' }
+      ] },
+
+    { id: 'light-fade', type: 'folder', name: 'LIGHT_FADE',
+      children: [
+        { id: 'track-01', type: 'audio', name: 'track_01.mp3', title: 'Track 01 (demo)', artist: 'KALA', album: 'LIGHT FADE',
+          src: '{{ "cryos-media-track-01-demo.mp3" | asset_url }}' },
+        { id: 'track-02', type: 'audio', name: 'track_02.mp3', title: 'Track 02 (demo)', artist: 'KALA', album: 'LIGHT FADE',
+          src: '{{ "cryos-media-track-02-demo.mp3" | asset_url }}' },
+        { id: 'lyrics', type: 'text', name: 'lyrics.txt', src: '{{ "cryos-media-lyrics-demo.txt" | asset_url }}',
+          look: { theme: 'amber', font: 'mono', fontSize: 16, wrap: true } },
+        { id: 'guestbook', type: 'page', name: 'guestbook.htm', src: '{{ "cryos-media-page-demo.html" | asset_url }}' }
+      ] },
+
+    /* a locked folder — demo password is "lightfade" (stored as a hash so it's not readable in source) */
+    { id: 'secret', type: 'folder', name: 'DO_NOT_OPEN', x: -20, y: 20,
+      lock: { passwordSha256: 'ab04df3af31e4095cccb2064377e6cc326dcbda2cda44a8e453e05227f7ebaa9', hint: 'the name of the tour' },
+      children: [
+        { id: 'diary', type: 'text', name: 'diary_03.txt',
+          look: { theme: 'term', font: 'mono', fontSize: 15 },
+          text: "> entry 03\n\nyou found it.\nthe next one only shows up if you type its name.\ntry: cry" }
+      ] },
+
+    { id: 'cry-file', type: 'image', name: 'cry.png', src: '{{ "cryos-brand-cry-ascii.png" | asset_url }}', fit: 'contain',
+      reveal: { word: 'cry', toast: 'something is crying on the desktop…' }, x: -20, y: 130 }
+  ]
+};
