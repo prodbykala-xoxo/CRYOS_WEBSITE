@@ -1,8 +1,9 @@
 {% comment %}
-  Renders one CRY OS desktop item (non-folder) as a JS object literal.
-  Expects: block (a section block with settings: kind, name, image,
-  file_url, text, url, caption, artist, album, reveal_word).
-  Called for root-level items and again for items grouped into a folder.
+  Renders one CRY OS desktop item, recursively -- a folder renders
+  its own children by calling this same snippet again, so folders
+  can nest inside folders to any depth.
+  Expects: block (a section block), section (passed through so a
+  folder can scan section.blocks for its children).
 {% endcomment %}
 {
   id: {{ block.id | json }},
@@ -31,6 +32,25 @@
       , type: 'link', url: {{ block.settings.url | json }}
     {%- when 'page' -%}
       , type: 'page', src: {{ block.settings.file_url | json }}
+    {%- when 'folder' -%}
+      , type: 'folder'
+      {%- if block.settings.note != blank %}, note: {{ block.settings.note | json }}{% endif -%}
+      {%- if block.settings.password != blank -%}
+        , lock: {
+          passwordSha256: {{ block.settings.password | strip | downcase | sha256 | json }}
+          {%- if block.settings.hint != blank %}, hint: {{ block.settings.hint | json }}{% endif %}
+        }
+      {%- endif -%}
+      , children: [
+        {%- assign child_count = 0 -%}
+        {%- for child in section.blocks -%}
+          {%- if child.id != block.id and child.settings.folder == block.settings.name -%}
+            {%- if child_count > 0 %},{% endif -%}
+            {% render 'cryos-item', block: child, section: section %}
+            {%- assign child_count = child_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
   {%- endcase -%}
   {%- if block.settings.reveal_word != blank %}, reveal: { word: {{ block.settings.reveal_word | strip | downcase | json }} }{% endif %}
   {%- if block.settings.pos_x != blank %}, x: {{ block.settings.pos_x }}{% endif %}
